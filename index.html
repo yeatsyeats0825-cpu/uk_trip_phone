@@ -743,6 +743,19 @@
       white-space: nowrap;
     }
 
+    .twofor1-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage-transit);
+      color: #FFFCF6;
+      font-size: 0.76rem;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      white-space: nowrap;
+    }
+
     .transit-pill {
       display: inline-flex;
       align-items: center;
@@ -1223,19 +1236,6 @@
             </div>
           </div>
 
-          <div class="hero-stats">
-            <span class="stat-chip">
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="#1F3A52"/><circle cx="14" cy="8" r="2.5" fill="#C89B54"/><path d="M2 17C2 14 4.5 12 7 12C9.5 12 12 14 12 17" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/><path d="M11 17C11 14.5 12.5 13 14.5 13C16.5 13 18 14.5 18 17" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></svg>
-              全團 20 人（16大＋4童）
-            </span>
-            <span class="stat-chip">
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9L10 3L17 9V17H12V12H8V17H3V9Z" fill="#9E3333" stroke="#3E3A39" stroke-width="1.8" stroke-linejoin="round"/></svg>
-              基地：Green Park 站旁
-            </span>
-            <span class="stat-chip">
-              <i class="dot-swatch" style="background:var(--navy-spot);"></i> 景點必去 vs <i class="dot-swatch" style="background:var(--sand-free);"></i> 自由行
-            </span>
-          </div>
         </div>
 
         <!-- Custom Hand-drawn Style SVG Illustration -->
@@ -1611,9 +1611,6 @@
               入住：2027/02/02 (二) 16:00 起 ｜ 退房：2027/02/12 (五)
             </div>
             <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-              <span style="background:#FFFCF6; border:2px solid var(--border-ink); border-radius:8px; padding:3px 10px; font-size:0.86rem;">
-                門鎖密碼：<strong>mcr54321</strong>
-              </span>
               <a href="https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK" target="_blank" rel="noopener" class="mini-btn">Google Maps 導航 ↗</a>
             </div>
           </div>
@@ -1650,12 +1647,17 @@
       <div id="modalDateTime" style="font-size:0.86rem; color:var(--text-muted);"></div>
 
       <div class="modal-row">
-        <strong>交通方式參考（含車程與車資）：</strong>
+        <strong>完整轉乘與車資：</strong>
         <div id="modalTransit" style="margin-top:4px;"></div>
       </div>
 
       <div class="modal-row">
-        <strong>行程與預約備註：</strong>
+        <strong>票務／預約狀態：</strong>
+        <div id="modalTicket" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="modal-row">
+        <strong>現場注意事項：</strong>
         <div id="modalNotes" style="margin-top:4px;"></div>
       </div>
 
@@ -1689,34 +1691,46 @@
         title: "抵達倫敦 ＆ 梅菲爾公寓入住",
         items: [
           {
-            id: "d1-1", time: "06:55–17:20", category: "交通", subType: "航班", mode: "flight", modeLabel: "航班 國泰航空",
+            id: "d1-1", time: "06:55–17:20", category: "交通", subType: "航班", mode: "flight",
+            shortTransit: "國泰航空（香港轉機）",
+            summary: "高雄出發經香港轉機，傍晚抵達倫敦希斯洛機場 T3。",
             title: "高雄小港 (KHH) → 香港轉機 → 倫敦希斯洛 (LHR T3)",
-            transit: "國泰 CX449 (06:55-08:35) 轉機 2h05m → CX239 (10:40-17:20)｜耗時約 18 小時 25 分｜已開票",
-            notes: "起飛前 48 小時 (1/31 06:55) 開放線上免費選位；全團（含長輩與兒童）須備妥英國 UK ETA。",
+            transit: "國泰 CX449 (06:55–08:35) 香港轉機 2h05m → CX239 (10:40–17:20)，總耗時約 18 小時 25 分。",
+            ticket: "機票已開票；起飛前 48 小時（2027/01/31 06:55）開放線上免費選位。",
+            notes: "全團（含長輩與兒童）出發前務必確認已核准英國電子旅行憑證 UK ETA（每人 £16）。",
             gmap: "https://www.google.com/maps/search/?api=1&query=London+Heathrow+Airport+Terminal+3",
             web: "https://www.cathaypacific.com/"
           },
           {
-            id: "d1-2", time: "17:20–19:15", category: "交通", subType: "交通", mode: "tube", modeLabel: "地鐵直達 / 包車",
+            id: "d1-2", time: "17:20–19:15", category: "交通", subType: "交通", mode: "tube",
+            shortTransit: "地鐵直達約 55 分 / 機場包車",
+            summary: "從希斯洛 T3 搭藍線地鐵直達 Green Park 站或包車前往公寓。",
             title: "希斯洛機場 T3 → Royal House 住宿",
-            transit: "Piccadilly Line 直達 Green Park 站（車程約 55 分，£5.80/成人，7–9歲兒童免費），出站步行 6 分鐘；或預約 2 台 8 人座機場包車",
-            notes: "Green Park 站有電梯至地面層；若大件行李多建議 15–20 人合訂機場包車直達門口。",
+            transit: "Piccadilly Line 直達 Green Park 站（車程約 55 分，成人 £5.80、7–9 歲兒童免費），出站步行 6 分鐘；或預約 2 台 8 人座機場包車。",
+            ticket: "感應式信用卡／Apple Pay 直接刷卡進站（每人一張卡）。",
+            notes: "Green Park 站設有電梯可直達地面層；若全團大件行李較多，建議合訂機場包車直達門口。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+3&destination=44+Hertford+St,+London+W1J+7DP,+UK&travelmode=transit",
             web: "https://tfl.gov.uk/tube-dlr-overground/status/"
           },
           {
-            id: "d1-3", time: "19:15–20:30", category: "交通", subType: "住宿", mode: "walk", modeLabel: "點交入住",
+            id: "d1-3", time: "19:15–20:30", category: "交通", subType: "住宿", mode: "walk",
+            shortTransit: "步行 2–3 分",
+            summary: "辦理梅菲爾公寓點交入住，並至周邊超市採買日用品。",
             title: "皇家梅菲爾公寓點交入住 ＋ 超市採買",
-            transit: "步行 2–3 分鐘至 Little Waitrose (Shepherd Market) 或 Tesco Express (Curzon St)｜車資 £0.00",
-            notes: "門鎖密碼 mcr54321；現場工作人員點交確認屋況，順道採買隔日早餐、飲用水與衛生紙。",
+            transit: "公寓步行 2–3 分鐘至 Little Waitrose (Shepherd Market) 或 Tesco Express (Curzon St)｜車資 £0.00。",
+            ticket: "住宿已預訂（2027/02/02 16:00 起入住，連住 10 晚）。",
+            notes: "現場工作人員點交確認屋況與押金紀錄；順道採買隔日早餐、飲用水與衛生紙（Tesco 營業至 23:00）。",
             gmap: "https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK",
             web: "https://www.trip.com/w/oOL3bJAJJX2"
           },
           {
-            id: "d1-4", time: "20:30–22:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 2 分",
+            id: "d1-4", time: "20:30–22:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 2 分",
+            summary: "步行至公寓旁的 Shepherd Market 餐飲聚落享用抵達首頓晚餐。",
             title: "晚餐：Shepherd Market 餐飲聚落 或 Uber Eats 外送",
-            transit: "從公寓步行 2 分鐘即達 Shepherd Market（推薦 Ye Grapes 英式酒吧或 Sofra 土耳其料理）｜車資 £0.00",
-            notes: "公寓可用 Uber Eats / Deliveroo 點外送餐點，但嚴禁網購寄送一般包裹。",
+            transit: "從公寓步行 2 分鐘即達 Shepherd Market 廣場｜車資 £0.00。",
+            ticket: "免門票，現場自費用餐或使用外送 App 點餐。",
+            notes: "推薦 Ye Grapes 英式酒吧或 Sofra 土耳其料理；公寓可用 Uber Eats / Deliveroo 外送餐點，但嚴禁網購寄送包裹。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Shepherd+Market,+Mayfair,+London",
             web: "https://www.shepherdmarket.co.uk/"
           }
@@ -1729,78 +1743,104 @@
         title: "皇室巡禮、大笨鐘 ＆ 倫敦眼",
         items: [
           {
-            id: "d2-1", time: "09:00–10:15", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–18 分",
+            id: "d2-1", time: "09:00–10:15", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 15–18 分",
+            summary: "穿過綠園散步前往白金漢宮外廣場與維多利亞女王紀念碑拍照。",
             title: "白金漢宮 (Buckingham Palace)",
             shortName: "白金漢宮",
-            transit: "從 44 Hertford St 穿過綠園 (Green Park) 沿 Constitution Hill 步行前往｜車資 £0.00",
-            notes: "冬季不開放國事廳內部；可在維多利亞女王紀念碑前拍照，週三通常有衛兵交接（約 10:45–11:00）。",
+            transit: "從 44 Hertford St 穿過綠園 (Green Park) 沿 Constitution Hill 步行 15–18 分鐘｜車資 £0.00。",
+            ticket: "戶外廣場免費參觀（冬季不開放國事廳內部；白金漢宮不適用 2FOR1）。",
+            notes: "週三上午通常有衛兵交接儀式（約 10:45–11:00 開始），若想觀看可留意現場人潮與時間安排。",
             mx: 274, my: 304, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Buckingham+Palace,+London&travelmode=walking",
             web: "https://www.rct.uk/visit/buckingham-palace"
           },
           {
-            id: "d2-2", time: "10:15–11:10", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18–20 分",
+            id: "d2-2", time: "10:15–11:10", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 18–20 分",
+            summary: "參觀英國最大天主教座堂，欣賞紅白條紋拜占庭式建築。",
             title: "西敏主教座堂 (Westminster Cathedral)",
             shortName: "西敏主教座堂",
-            transit: "從白金漢宮沿 Buckingham Gate 轉 Victoria Street 步行前往｜車資 £0.00",
-            notes: "英國最大天主教座堂，紅白磚紋拜占庭建築極具特色，免費入場參觀。",
+            transit: "從白金漢宮沿 Buckingham Gate 轉 Victoria Street 步行 18–20 分鐘｜車資 £0.00。",
+            ticket: "主教堂免費入場參觀（鐘樓登頂另計）。",
+            notes: "內部馬賽克壁畫與大理石柱極具特色；遇宗教禮拜進行時請放低音量。",
             mx: 294, my: 356, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Buckingham+Palace&destination=Westminster+Cathedral,+London&travelmode=walking",
             web: "https://westminstercathedral.org.uk/"
           },
           {
-            id: "d2-3", time: "11:10–12:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18–20 分",
+            id: "d2-3", time: "11:10–12:00", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 18–20 分",
+            twoForOne: "適用 2FOR1（入內參觀）",
+            summary: "步行至國會廣場參觀瑪格麗特教堂，並於西敏寺外觀留影。",
             title: "西敏瑪格麗特教堂 ＆ 西敏寺外觀 (Westminster Abbey)",
             shortName: "西敏寺",
-            transit: "沿 Victoria Street 往國會廣場 (Parliament Square) 步行｜車資 £0.00",
-            notes: "瑪格麗特教堂免費開放；西敏寺外觀拍照免費（若入內參觀成人 £30–32，適用 2FOR1）。",
+            transit: "沿 Victoria Street 往國會廣場 (Parliament Square) 步行 18–20 分鐘｜車資 £0.00。",
+            ticket: "瑪格麗特教堂免費；西敏寺外觀拍照免費（若入內成人 £30–32，週一至週六適用 National Rail 2FOR1，需持有效國鐵紙本車票＋電子憑證現場購票，並享 1 成人帶 1 名 17 歲以下兒童免費）。",
+            notes: "本次行程安排外觀拍照為主；教堂偶因皇室或宗教活動臨時關閉。",
             mx: 344, my: 332, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Westminster+Cathedral&destination=St+Margaret's+Church,+Westminster&travelmode=walking",
             web: "https://www.westminster-abbey.org/"
           },
           {
-            id: "d2-4", time: "12:00–12:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5–8 分",
+            id: "d2-4", time: "12:00–12:30", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 5–8 分",
+            summary: "沿泰晤士河畔公園散步，遠眺國會大廈南側與蘭貝斯橋。",
             title: "維多利亞塔花園 (Victoria Tower Gardens)",
             shortName: "維多利亞塔花園",
-            transit: "沿國會大廈南側河岸步道步行｜車資 £0.00",
-            notes: "免費公園，參觀解放黑奴紀念雕像，泰晤士河畔拍攝國會大廈與蘭貝斯橋絕佳角度。",
+            transit: "沿國會大廈南側河岸步道步行 5–8 分鐘｜車資 £0.00。",
+            ticket: "免費戶外公園，無需預約。",
+            notes: "園內設有解放黑奴紀念雕像與《加萊義民》青銅雕塑，是拍攝國會大廈全景的清幽角度。",
             mx: 346, my: 358, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Westminster+Abbey&destination=Victoria+Tower+Gardens,+London&travelmode=walking",
             web: "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens"
           },
           {
-            id: "d2-5", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 / 短程地鐵",
+            id: "d2-5", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 / 短程地鐵",
+            summary: "享用午餐並稍作休息，準備下午前往大笨鐘與倫敦眼。",
             title: "午餐：ma Eum 韓式料理（或西敏/蘇活區餐廳）",
-            transit: "步行或短程地鐵前往餐廳｜用餐約 1.5 小時",
-            notes: "20 人用餐務必事先確認分桌與訂位時間，以免耽誤 15:00 倫敦眼場次。",
+            transit: "依餐廳位置步行或短程地鐵前往（地鐵單趟 £2.90–£3.10）。",
+            ticket: "建議提早訂位確認 20 人分桌安排。",
+            notes: "請留意用餐時間，最晚 14:00 需出發前往大笨鐘與西敏橋。",
             gmap: "https://www.google.com/maps/search/?api=1&query=ma+Eum+London",
             web: "https://www.google.com/maps/search/?api=1&query=ma+Eum+London"
           },
           {
-            id: "d2-6", time: "14:00–14:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–20 分",
+            id: "d2-6", time: "14:00–14:45", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 15–20 分",
+            summary: "於大笨鐘與西敏橋拍攝經典倫敦地標合照，步行過橋至南岸。",
             title: "大笨鐘 (Big Ben) 外觀 → 橫跨西敏橋至倫敦眼",
             shortName: "大笨鐘",
-            transit: "沿泰晤士河岸經大笨鐘，橫越 Westminster Bridge 至南岸｜車資 £0.00",
-            notes: "西敏橋上為大笨鐘經典合照點；請於 14:45 前抵達倫敦眼報到排隊。",
+            transit: "沿泰晤士河岸經大笨鐘，橫越 Westminster Bridge 至南岸｜車資 £0.00。",
+            ticket: "外觀拍照免費（登塔需另搶票且限 11 歲以上）。",
+            notes: "西敏橋上遊客較多請留意隨身財物；務必於 14:45 前抵達倫敦眼報到排隊。",
             mx: 364, my: 320, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Big+Ben,+London&destination=London+Eye,+London&travelmode=walking",
             web: "https://www.parliament.uk/bigben"
           },
           {
-            id: "d2-7", time: "15:00–15:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "已預約 15:00",
+            id: "d2-7", time: "15:00–15:45", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "已預約 15:00 場次",
+            twoForOne: "國鐵優惠 1/3 OFF（非 2FOR1）",
+            summary: "搭乘倫敦眼摩天輪俯瞰泰晤士河與倫敦市區 360 度天際線。",
             title: "倫敦眼 (London Eye) 摩天輪體驗",
             shortName: "倫敦眼",
-            transit: "已預約 15:00 場次，搭乘一圈約 30 分鐘｜門票已購（約 NT$1,100/人）",
-            notes: "各家庭自行於 Trip.com/Klook (£27) 或官網 (£29) 購票，請確認場次皆為 15:00。",
+            transit: "已位於泰晤士河南岸倫敦眼碼頭，搭乘一圈約 30 分鐘｜車資 £0.00。",
+            ticket: "各家庭自行於 Trip.com/Klook（成人 £27／小孩 £24）或官網（成人 £29／小孩 £26）購買 15:00 場次。※註：National Rail 合作優惠為 1/3 OFF（非 2FOR1），且第三方平台早鳥價通常更划算。",
+            notes: "請提早 15 分鐘至標準票入口排隊安檢，全團確認皆預訂 15:00 同一時段。",
             mx: 404, my: 325, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=London+Eye,+Riverside+Building,+County+Hall,+London",
             web: "https://www.londoneye.com/tickets-and-prices/"
           },
           {
-            id: "d2-8", time: "16:00–18:30", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵轉乘 20 分",
+            id: "d2-8", time: "16:00–18:30", category: "自由行", subType: "自由行", mode: "tube",
+            shortTransit: "地鐵轉乘 20 分",
+            summary: "前往中國城泗和行採買亞洲食材與調味料，帶回公寓自煮晚餐。",
             title: "泗和行 (SeeWoo) 中式超市採購 ＆ 中國城",
-            transit: "Waterloo 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Leicester Square 站（£3.10），步行 5 分",
-            notes: "採購亞洲調味料、泡麵、火鍋料、青菜水果回公寓烹煮晚餐；回程搭 Piccadilly Line 直達 Green Park (£3.10)。",
+            transit: "Waterloo 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Leicester Square 站（£3.10），步行 5 分；回程搭 Piccadilly Line 直達 Green Park（£3.10）。",
+            ticket: "免門票，現場刷卡或付現採購。",
+            notes: "可採買泡麵、火鍋湯底、醬油、青菜與水果，方便接下來幾天在公寓開伙。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=London+Eye&destination=SeeWoo+Chinatown,+Lisle+St,+London&travelmode=transit",
             web: "https://www.chinatown.co.uk/"
           }
@@ -1813,48 +1853,63 @@
         title: "牛津大學城 ＆ 布倫海姆宮一日遊",
         items: [
           {
-            id: "d3-1", time: "06:35–08:16", category: "交通", subType: "交通", mode: "train", modeLabel: "地鐵 + 國鐵 GWR",
+            id: "d3-1", time: "06:35–08:16", category: "交通", subType: "交通", mode: "train",
+            shortTransit: "地鐵 + 國鐵 GWR（56 分）",
+            summary: "清晨出發前往 Paddington 車站，搭乘英國國鐵直達牛津。",
             title: "住宿 → Paddington 車站 → 國鐵直達牛津車站",
-            transit: "Green Park 搭地鐵轉 Bakerloo Line 至 Paddington (£3.10，約 25 分) → 07:20 GWR 國鐵直達牛津 (56 分，已購票)",
-            notes: "請務必 07:05 前抵達 Paddington 車站大廳看板確認 GWR 月台號碼，走國鐵閘門刷車票 QR Code。",
+            transit: "Green Park 搭地鐵轉 Bakerloo Line 至 Paddington（£3.10，約 25 分）→ 07:20 GWR 國鐵直達牛津（車程 56 分，08:16 抵達）。",
+            ticket: "GWR 國鐵車票已購票；地鐵段現場刷感應式信用卡進站。",
+            notes: "07:05 前務必抵達 Paddington 車站大廳看電子看板確認月台，需走國鐵專屬閘門刷火車票 QR Code。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=London+Paddington+Station&destination=Oxford+Railway+Station&travelmode=transit",
             web: "https://www.gwr.com/"
           },
           {
-            id: "d3-2", time: "08:16–11:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–20 分",
+            id: "d3-2", time: "08:16–11:00", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 15–20 分",
+            summary: "漫步牛津大學城歷史街區，欣賞嘆息橋與古老學院建築群。",
             title: "牛津大學市中心 ＆ 各學院建築群",
             shortName: "牛津大學",
-            transit: "牛津車站出站沿 Hythe Bridge St / George St 步行 15–20 分鐘至市中心｜車資 £0.00",
-            notes: "可參觀嘆息橋、博德利圖書館中庭；若欲進入基督堂學院 (Christ Church) 需另購門票。",
+            transit: "牛津車站出站沿 Hythe Bridge St / George St 步行 15–20 分鐘至市中心｜車資 £0.00。",
+            ticket: "市中心街道與建築外觀免費參觀（若入內參觀基督堂學院 Christ Church 需另購門票）。",
+            notes: "建議路線：Cornmarket St → 聖母瑪利亞大學教堂 → 嘆息橋（Bridge of Sighs）→ 博德利圖書館中庭。",
             mx: 158, my: 112, region: "oxford",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Oxford+Railway+Station&destination=University+of+Oxford&travelmode=walking",
             web: "https://www.ox.ac.uk/visitors"
           },
           {
-            id: "d3-3", time: "11:00–11:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            id: "d3-3", time: "11:00–11:30", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 5 分",
+            summary: "造訪牛津最經典圓頂建築 Radcliffe Camera 廣場留影。",
             title: "Radcliffe Camera (拉德克利夫圖書館)",
             shortName: "Radcliffe Camera",
-            transit: "牛津市中心步行 5 分鐘至 Radcliffe Square｜車資 £0.00",
-            notes: "牛津最經典圓頂地標，廣場周邊拍照極美（外觀免費拍照）。",
+            transit: "牛津市中心步行 5 分鐘至 Radcliffe Square｜車資 £0.00。",
+            ticket: "廣場與建築外觀免費拍照（內部僅限牛津師生或預約導覽進入）。",
+            notes: "拍完照後步行 5 分鐘至 Magdalen Street 巴士站牌準備搭公車前往布倫海姆宮。",
             mx: 188, my: 98, region: "oxford",
             gmap: "https://www.google.com/maps/search/?api=1&query=Radcliffe+Camera,+Oxford",
             web: "https://visit.bodleian.ox.ac.uk/"
           },
           {
-            id: "d3-4", time: "11:30–16:00", category: "景點", subType: "景點", mode: "bus", modeLabel: "公車 S3/S7 35 分",
+            id: "d3-4", time: "11:30–16:00", category: "景點", subType: "景點", mode: "bus",
+            shortTransit: "公車 S3/S7（約 35 分）",
+            summary: "前往世界遺產布倫海姆宮，參觀華麗宮殿國事廳與邱吉爾誕生地。",
             title: "布倫海姆宮 (Blenheim Palace / 邱吉爾莊園)",
             shortName: "布倫海姆宮",
-            transit: "牛津 Magdalen St 搭 Stagecoach S3/S7 公車至 Woodstock（約 35 分，來回 £6）｜門票成人 £41 / 小孩 £24",
-            notes: "購買「Palace, Park & Gardens Pass」（可免費轉年票），參觀宮殿國事廳、邱吉爾誕生地與花園。",
+            transit: "牛津 Magdalen St 搭 Stagecoach S3 或 S7 公車至 Woodstock（車程約 35 分，來回約 £6）。",
+            ticket: "各家庭自行於官網購買「Palace, Park & Gardens Pass」（成人 £41／小孩 £24，購票後可免費轉換為 12 個月年票）。",
+            notes: "購票時務必選包含宮殿的 Palace, Park & Gardens 票種；冬季花園開放時間較早結束，建議先參觀宮殿內部。",
             mx: 72, my: 66, region: "oxford",
             gmap: "https://www.google.com/maps/search/?api=1&query=Blenheim+Palace,+Woodstock",
             web: "https://www.blenheimpalace.com/tickets/"
           },
           {
-            id: "d3-5", time: "16:15–21:00", category: "自由行", subType: "自由行", mode: "train", modeLabel: "公車 + 回程火車",
+            id: "d3-5", time: "16:15–21:00", category: "自由行", subType: "自由行", mode: "train",
+            shortTransit: "公車 + 19:30 回程火車",
+            summary: "搭公車返回牛津市中心享用晚餐，搭乘 19:30 國鐵返抵倫敦住宿。",
             title: "返回牛津市中心晚餐 → 19:30 火車返抵倫敦住宿",
-            transit: "搭 S3/S7 公車回牛津晚餐 → 19:30 GWR 火車回 Paddington (1h) → 地鐵回 Green Park (£3.10)",
-            notes: "19:00 前務必步行至牛津車站，避免錯過 19:30 回程火車。",
+            transit: "搭 S3/S7 公車回牛津市區晚餐 → 19:30 GWR 國鐵回 Paddington（約 1 小時）→ 地鐵回 Green Park（£3.10）。",
+            ticket: "回程火車票已購票；公車與倫敦地鐵現場刷卡。",
+            notes: "最晚 19:00 需步行至牛津火車站候車，避免錯過 19:30 班次。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Blenheim+Palace&destination=Oxford+Railway+Station&travelmode=transit",
             web: "https://www.gwr.com/"
           }
@@ -1867,48 +1922,65 @@
         title: "聖保羅大教堂、塔橋、波羅市場 ＆ 大英博物館",
         items: [
           {
-            id: "d4-1", time: "08:45–11:15", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵轉乘 22 分",
+            id: "d4-1", time: "08:45–11:15", category: "景點", subType: "景點", mode: "tube",
+            shortTransit: "地鐵轉乘 22 分",
+            twoForOne: "適用 2FOR1（已改訂團體票更划算）",
+            summary: "參觀世界著名巴洛克圓頂大教堂，登頂俯瞰倫敦金融城全景。",
             title: "聖保羅大教堂 (St Paul's Cathedral)",
             shortName: "聖保羅大教堂",
-            transit: "Green Park 搭 Piccadilly Line 至 Holborn 轉 Central Line 至 St Paul's 站（£3.10）｜團體票 ~£21/人",
-            notes: "已預約 09:30 團體票，請於 09:15 前在團體入口集合，全團 20 人需到齊一同檢票。",
+            transit: "Green Park 搭 Piccadilly Line 至 Holborn 轉 Central Line 至 St Paul's 站（£3.10，約 22 分）。",
+            ticket: "已預約 09:30 團體票（16 大＋4 小，均攤約 £21/人，由窗口統一預訂）。※雖適用 National Rail 2FOR1，但團體票直接入場更省事且不需額外購買紙本國鐵票。",
+            notes: "請於 09:15 前在團體入口集合，全團 20 人需到齊一同檢票入場；登耳語廊與金廊階梯較陡請量力而為。",
             mx: 505, my: 222, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=St+Paul's+Cathedral,+London",
             web: "https://www.stpauls.co.uk/group-visits"
           },
           {
-            id: "d4-2", time: "11:15–12:15", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 30–35 分",
+            id: "d4-2", time: "11:15–12:15", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 30–35 分",
+            twoForOne: "適用 2FOR1（入塔參觀）",
+            summary: "走過千禧橋與金融城街區前往倫敦塔橋拍照並橫跨泰晤士河。",
             title: "千禧橋 (Millennium Bridge) → 倫敦塔橋 (Tower Bridge)",
             shortName: "倫敦塔橋",
-            transit: "往南步行 5 分經千禧橋，再沿金融城向東步行 25–30 分至塔橋（或搭 District Line 至 Tower Hill）",
-            notes: "純走過塔橋免費；若登高層透明玻璃步道與維多利亞引擎室成人約 £15（適用 2FOR1）。",
+            transit: "從大教堂往南步行 5 分經千禧橋，再向東步行 25–30 分至塔橋（長輩可從 Mansion House 搭 District Line 至 Tower Hill 站，£2.90）。",
+            ticket: "走過橋面免費；若登塔參觀高空透明玻璃步道與維多利亞機房（成人約 £15），適用 National Rail 2FOR1（需事先於塔橋官網選「National Rail Days Out - Two Visitors」票種並持有效國鐵票）。",
+            notes: "塔橋東北側與南岸河畔皆是絕佳合照點；過橋後直接沿南岸河畔步行前往波羅市場。",
             mx: 626, my: 282, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=St+Paul's+Cathedral&destination=Tower+Bridge,+London&travelmode=walking",
             web: "https://www.towerbridge.org.uk/"
           },
           {
-            id: "d4-3", time: "12:15–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 20 分",
+            id: "d4-3", time: "12:15–14:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 20 分",
+            summary: "逛倫敦最古老美食市集，自由品嚐西班牙海鮮飯、生蠔與咖啡。",
             title: "午餐：波羅市場 (Borough Market)",
-            transit: "跨過倫敦塔橋至南岸，沿河畔步道向西步行約 20 分鐘｜車資 £0.00",
-            notes: "週五全市場攤位營業！必吃西班牙海鮮飯、油封鴨三明治、生蠔、Monmouth 咖啡。",
+            transit: "跨過倫敦塔橋至南岸，沿泰晤士河畔步道向西步行約 20 分鐘｜車資 £0.00。",
+            ticket: "免費入場，各攤位現場自費用餐。",
+            notes: "週五全市場攤位皆有營業！推薦西班牙海鮮飯、油封鴨三明治、生蠔與 Monmouth 精品咖啡。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Tower+Bridge&destination=Borough+Market,+London&travelmode=walking",
             web: "https://boroughmarket.org.uk/"
           },
           {
-            id: "d4-4", time: "14:00–17:00", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵轉乘 30 分",
+            id: "d4-4", time: "14:00–17:00", category: "景點", subType: "景點", mode: "tube",
+            shortTransit: "地鐵轉乘 30 分",
+            summary: "參觀世界三大博物館之一，親眼見證羅塞塔石碑與埃及木乃伊。",
             title: "波羅市場 → 大英博物館 (British Museum)",
             shortName: "大英博物館",
-            transit: "步行 4 分至 London Bridge 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Holborn 站（£3.10），步行 10 分",
-            notes: "常設展免費，憑預約 QR Code 走專屬通道進場；參觀羅塞塔石碑、埃及木乃伊與大中庭（週五開放至 20:30）。",
+            transit: "步行 4 分至 London Bridge 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Holborn 站（£3.10），出站步行 10 分鐘。",
+            ticket: "常設展免費（已完成團體／個人時段預約，憑預約 QR Code 進場）。",
+            notes: "週五延長開放至 20:30；必看大中庭、羅塞塔石碑、古埃及木乃伊展廳與帕德嫩神廟雕塑。",
             mx: 386, my: 184, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=The+British+Museum,+Great+Russell+St,+London",
             web: "https://www.britishmuseum.org/visit"
           },
           {
-            id: "d4-5", time: "18:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵直達回住宿",
+            id: "d4-5", time: "18:30–21:00", category: "自由行", subType: "自由行", mode: "tube",
+            shortTransit: "地鐵直達 10 分",
+            summary: "搭乘藍線地鐵直達返回住宿，舉辦全團溫馨團圓飯聚餐。",
             title: "晚餐：全團「團圓飯」聚餐",
-            transit: "Holborn 站搭 Piccadilly Line 直達 Green Park 站（£3.10）回公寓自煮圍爐火鍋／或市中心中餐廳包廂",
-            notes: "隔天 2/6 為南肯辛頓博物館日，建議 21:30 前結束餐敘休息。",
+            transit: "Holborn 站搭 Piccadilly Line 直達 Green Park 站（£3.10），步行 6 分鐘回公寓。",
+            ticket: "公寓自煮圍爐火鍋或中餐廳預訂聚餐。",
+            notes: "隔天 2/6 為南肯辛頓雙博物館日，建議 21:30 前結束餐敘休息。",
             gmap: "https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP",
             web: "https://www.google.com/maps/search/?api=1&query=Chinese+restaurant+near+Mayfair+London"
           }
@@ -1921,21 +1993,27 @@
         title: "南肯辛頓雙博物館日（自然史 ＆ V&A）",
         items: [
           {
-            id: "d5-1", time: "09:00–11:30", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵直達 20 分",
+            id: "d5-1", time: "09:00–11:30", category: "景點", subType: "景點", mode: "tube",
+            shortTransit: "地鐵直達 20 分",
+            summary: "參觀宏偉哥德式自然史殿堂，看大廳巨型藍鯨骨架與恐龍展區。",
             title: "自然史博物館 (Natural History Museum)",
             shortName: "自然史博物館",
-            transit: "Green Park 站搭 Piccadilly Line 直達 South Kensington 站（£2.90），經地下連通道步行 5 分鐘",
-            notes: "務必於 2027/01/06（提前 31 天）至官網預約免費入場時段！必看大廳藍鯨骨架與恐龍展區。",
+            transit: "Green Park 站搭 Piccadilly Line 直達 South Kensington 站（£2.90），經博物館地下連通道步行 5 分鐘。",
+            ticket: "免費入場，須於 2027/01/06（提前 31 天）至官網預約免費入場時段。",
+            notes: "週六人潮較多，憑預約憑證可免排現場長隊；小朋友最愛機械暴龍與地震體驗區。",
             mx: 145, my: 318, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=Natural+History+Museum,+Cromwell+Rd,+London",
             web: "https://www.nhm.ac.uk/visit.html"
           },
           {
-            id: "d5-2", time: "15:15–17:20", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            id: "d5-2", time: "15:15–17:20", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 5 分 + 地鐵直達",
+            summary: "漫步全球最大裝飾藝術與設計博物館，傍晚搭藍線 3 站輕鬆回住宿。",
             title: "V&A 博物館 (Victoria & Albert Museum) → 返回住宿",
             shortName: "V&A 博物館",
-            transit: "沿 Exhibition Road 步行 5 分鐘即達隔壁館舍（免費免預約）；回程 South Kensington 搭 Piccadilly Line 直達 Green Park（£2.90）",
-            notes: "全球最大裝飾藝術與設計博物館，中庭咖啡廳極美；回程僅 3 站（7 分鐘）即達 Green Park。",
+            transit: "沿 Exhibition Road 步行 5 分鐘即達隔壁館舍；回程從 South Kensington 搭 Piccadilly Line 直達 Green Park（£2.90，約 7 分鐘）。",
+            ticket: "常設展免費入場，免預約（特展另計）。",
+            notes: "館內 Morris Room 與中庭花園咖啡廳極具維多利亞風情；17:30 閉館後可直接搭地鐵回公寓休息。",
             mx: 175, my: 312, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Natural+History+Museum,+London&destination=Victoria+and+Albert+Museum,+London&travelmode=walking",
             web: "https://www.vam.ac.uk/visit"
@@ -1949,40 +2027,52 @@
         title: "皇室回娘家、埃及方尖碑 ＆ 柯芬園自由行",
         items: [
           {
-            id: "d6-1", time: "09:30–10:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15 分",
+            id: "d6-1", time: "09:30–10:30", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 15 分",
+            summary: "早晨散步重訪白金漢宮，補拍晴朗光線下的皇室宮殿美照。",
             title: "白金漢宮 (Buckingham Palace) 回娘家",
             shortName: "白金漢宮",
-            transit: "從住宿穿過綠園步行 15 分鐘抵達白金漢宮｜車資 £0.00",
-            notes: "補拍白金漢宮美照；週日衛兵交接視當月官方排程。",
+            transit: "從住宿穿過綠園步行 15 分鐘抵達白金漢宮｜車資 £0.00。",
+            ticket: "戶外廣場免費參觀（不適用 2FOR1）。",
+            notes: "週日衛兵交接依當月官方公告排程為準，若無交接人潮較少更好拍照。",
             mx: 274, my: 304, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Buckingham+Palace,+London&travelmode=walking",
             web: "https://www.rct.uk/visit/buckingham-palace"
           },
           {
-            id: "d6-2", time: "10:30–11:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18 分",
+            id: "d6-2", time: "10:30–11:30", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 18 分",
+            summary: "重訪西敏主教座堂，靜心欣賞拜占庭穹頂建築工藝。",
             title: "西敏主教座堂 (Westminster Cathedral) 回娘家",
             shortName: "西敏主教座堂",
-            transit: "沿 Buckingham Gate 步行約 18 分鐘｜車資 £0.00",
-            notes: "免費入場；週日早上可能舉行彌撒，入內請保持安靜。",
+            transit: "沿 Buckingham Gate 步行約 18 分鐘｜車資 £0.00。",
+            ticket: "免費入場參觀。",
+            notes: "週日上午有主日彌撒進行，入內參觀請保持安靜勿隨意走動干擾儀式。",
             mx: 294, my: 356, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=Buckingham+Palace&destination=Westminster+Cathedral,+London&travelmode=walking",
             web: "https://westminstercathedral.org.uk/"
           },
           {
-            id: "d6-3", time: "11:30–12:30", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵 15 分",
+            id: "d6-3", time: "11:30–12:30", category: "景點", subType: "景點", mode: "tube",
+            shortTransit: "地鐵 15 分",
+            summary: "前往泰晤士河畔欣賞三千多年歷史的古埃及方尖碑與青銅獅身人面像。",
             title: "克麗奧佩脫拉方尖碑 (Cleopatra's Needle)",
             shortName: "埃及方尖碑",
-            transit: "Victoria 站搭 District/Circle Line 至 Embankment 站（£3.00），出站步行 3 分至泰晤士河畔",
-            notes: "西元前 1450 年古埃及方尖碑，兩側有青銅獅身人面像守護，免費戶外古蹟。",
+            transit: "Victoria 站搭 District 或 Circle Line 至 Embankment 站（£3.00），出站步行 3 分鐘至河畔步道。",
+            ticket: "免費戶外古蹟，全天開放。",
+            notes: "方尖碑高約 21 公尺，兩側青銅獅身人面像底座仍留有二戰空襲彈痕。",
             mx: 408, my: 274, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=Cleopatra's+Needle,+Victoria+Embankment,+London",
             web: "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Cleopatras-Needle/"
           },
           {
-            id: "d6-4", time: "12:30–21:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 8 分",
+            id: "d6-4", time: "12:30–21:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 8 分",
+            summary: "午後步行至柯芬園市集欣賞街頭藝人表演，自由逛街與用餐。",
             title: "午後自由行：柯芬園 (Covent Garden) ＋ 周邊散步",
-            transit: "從方尖碑往北步行 8 分鐘即達柯芬園市集；回程搭 Piccadilly Line 回 Green Park（£3.00）",
-            notes: "柯芬園週日市集熱鬧非凡，有街頭藝人表演與各式餐廳，可依體力彈性安排。",
+            transit: "從方尖碑往北步行 8 分鐘即達柯芬園市集；回程搭 Piccadilly Line 回 Green Park（£3.00）。",
+            ticket: "市集免費入場，各店鋪與餐廳自費。",
+            notes: "週日蘋果市集（Apple Market）手作攤位齊全，廣場中庭常有聲樂或雜耍表演。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Covent+Garden,+London",
             web: "https://www.coventgarden.london/"
           }
@@ -1995,44 +2085,60 @@
         title: "國家美術館、蘇活冠軍披薩 ＆ 肯頓市集",
         items: [
           {
-            id: "d7-1", time: "09:35–12:00", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵直達 20 分",
+            id: "d7-1", time: "09:35–12:00", category: "景點", subType: "景點", mode: "tube",
+            shortTransit: "地鐵直達 20 分",
+            twoForOne: "特展適用 2FOR1（常設展免費）",
+            summary: "欣賞梵谷《向日葵》與莫內《睡蓮》等世界名畫真跡。",
             title: "國家美術館 (The National Gallery)",
             shortName: "國家美術館",
-            transit: "Green Park 站搭 Piccadilly Line 至 Leicester Square 站（£2.90），步行 5 分至特拉法加廣場",
-            notes: "10:00 開館人潮最少；常設展免費，建議提前官網預約免費入場時段，欣賞梵谷《向日葵》與莫內《睡蓮》。",
+            transit: "Green Park 站搭 Piccadilly Line 至 Leicester Square 站（£2.90），出站步行 5 分鐘至特拉法加廣場。",
+            ticket: "常設展免費（建議官網預約免費入場時段）；若參觀付費特展適用 National Rail 2FOR1。",
+            notes: "10:00 剛開館時段人潮最少，建議直奔 43–46 號展廳欣賞印象派名作。",
             mx: 368, my: 262, region: "london",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=The+National+Gallery,+London&travelmode=transit",
             web: "https://www.nationalgallery.org.uk/"
           },
           {
-            id: "d7-2", time: "12:00–12:30", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 4 分",
+            id: "d7-2", time: "12:00–12:30", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 4 分",
+            summary: "順路散步經過萊斯特廣場、M&M's 與樂高旗艦店及中國城。",
             title: "萊斯特廣場 (Leicester Square) ＆ 中國城",
-            transit: "從美術館向北步行 4 分鐘順遊電影雕像公園、M&M's 與樂高旗艦店，穿越中國城前往蘇活區｜車資 £0.00",
-            notes: "往披薩店的必經之路，完全不繞路，M&M's 與樂高旗艦店就在廣場旁。",
+            transit: "從美術館向北步行 4 分鐘經廣場與中國城前往蘇活區｜車資 £0.00。",
+            ticket: "免費逛街參觀。",
+            notes: "往蘇活區披薩店的必經順路動線，完全不繞路。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Leicester+Square,+London",
             web: "https://www.london.gov.uk/"
           },
           {
-            id: "d7-3", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 6 分",
+            id: "d7-3", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 6 分",
+            summary: "品嚐曾獲歐洲最佳披薩殊榮的冠軍拿坡里窯烤披薩。",
             title: "午餐：Napoli on the Road • Soho",
-            transit: "從中國城步行約 6 分鐘抵達蘇活區 140 Wardour St｜用餐約 1.5 小時",
-            notes: "12:00 營業，曾獲歐洲最佳披薩殊榮，強烈建議提早 2–4 週上官網訂位。",
+            transit: "從中國城步行約 6 分鐘抵達蘇活區 140 Wardour St｜車資 £0.00。",
+            ticket: "強烈建議提早 2–4 週上官網訂位（12:00 開始營業）。",
+            notes: "現點現烤拿坡里披薩，若人數較多建議分兩桌預訂。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Napoli+on+the+Road+Soho+140+Wardour+St+London",
             web: "https://www.napoliontheroad.co.uk/"
           },
           {
-            id: "d7-4", time: "14:00–15:30", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 5 分",
+            id: "d7-4", time: "14:00–15:30", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 5 分",
+            summary: "漫步卡納比潮流街區，並參觀都鐸式木造古蹟百貨 Liberty。",
             title: "蘇活區漫步：卡納比街 ＆ Liberty 百年百貨",
-            transit: "從餐廳向西步行 5 分鐘逛英倫潮流街區 Carnaby Street 與都鐸式木造古蹟百貨 Liberty｜車資 £0.00",
+            transit: "從餐廳向西步行 5 分鐘抵達 Carnaby Street 與 Regent St 交界｜車資 £0.00。",
+            ticket: "免費自由參觀購物。",
             notes: "逛完後沿牛津街向東步行 7 分鐘即達 Tottenham Court Road 地鐵站。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Liberty+London,+Regent+St,+London",
             web: "https://www.libertylondon.com/"
           },
           {
-            id: "d7-5", time: "15:30–19:45", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "黑線直達 9 分",
+            id: "d7-5", time: "15:30–19:45", category: "自由行", subType: "自由行", mode: "tube",
+            shortTransit: "黑線直達 9 分",
+            summary: "搭黑線地鐵直達肯頓市集逛馬廄市集與運河水閘，並在美食廣場晚餐。",
             title: "肯頓市集 (Camden Market) 探索 ＆ 美食廣場晚餐",
-            transit: "Tottenham Court Rd 搭 Northern Line (Charing Cross 支線) 直達 Camden Town 站（£2.90，約 9 分鐘）；回程轉 Piccadilly Line 回 Green Park（£2.90）",
-            notes: "逛馬廄市集、龐克立體招牌與運河水閘；市集店鋪約 18:00–19:00 打烊，晚餐可在 Hawley Wharf 美食廣場享用。本日地鐵三趟共 £8.70。",
+            transit: "Tottenham Court Rd 搭 Northern Line (Charing Cross 支線) 直達 Camden Town 站（£2.90，約 9 分）；回程轉 Piccadilly Line 回 Green Park（£2.90）。",
+            ticket: "市集免費入場，晚餐於 Hawley Wharf 美食廣場自理。",
+            notes: "市集店鋪約 18:00–19:00 陸續打烊，建議先逛馬廄市集與立體招牌，傍晚再到運河邊美食廣場用餐。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Camden+Market,+London",
             web: "https://www.camdenmarket.com/"
           }
@@ -2045,54 +2151,72 @@
         title: "約克古城一日遊（大教堂・斜角巷・城牆）",
         items: [
           {
-            id: "d8-1", time: "06:45–09:16", category: "交通", subType: "交通", mode: "train", modeLabel: "地鐵 + 國鐵 LNER",
+            id: "d8-1", time: "06:45–09:16", category: "交通", subType: "交通", mode: "train",
+            shortTransit: "地鐵 + 國鐵 LNER（1h46m）",
+            summary: "前往 King's Cross 車站搭乘 LNER 高速國鐵北上約克古城。",
             title: "住宿 → King's Cross 車站 → 國鐵直達約克車站",
-            transit: "Green Park 搭 Victoria Line 直達 King's Cross（9 分，£3.10）→ 07:30 LNER 國鐵直達約克（1h46m，已購票）",
-            notes: "請於 07:10 前抵達 King's Cross 大廳看 LNER 月台看板（還可順道拍哈利波特 9¾ 月台）。",
+            transit: "Green Park 搭 Victoria Line 直達 King's Cross（9 分，£3.10）→ 07:30 LNER 國鐵直達約克（1h46m，09:16 抵達）。",
+            ticket: "LNER 國鐵車票已購票；地鐵段現場刷感應式信用卡。",
+            notes: "請於 07:10 前抵達 King's Cross 大廳看電子看板確認月台（車站內亦可順道拍哈利波特 9¾ 月台）。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=London+King's+Cross+Station&destination=York+Railway+Station&travelmode=transit",
             web: "https://www.lner.co.uk/"
           },
           {
-            id: "d8-2", time: "09:16–11:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18 分",
+            id: "d8-2", time: "09:16–11:45", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 15–20 分",
+            summary: "參觀北歐最大哥德式教堂，並挑戰攀登 275 階中央塔樓俯瞰全城。",
             title: "約克大教堂 (York Minster) ＋ 中央塔樓登塔",
             shortName: "約克大教堂",
-            transit: "出約克車站跨過烏茲河步行 15–20 分鐘至大教堂｜門票 £20 ＋ 登塔 £6（預約 10:15 場次）",
-            notes: "一般門票團體自主參觀已洽詢可現場付費；中央塔樓限 8 歲以上（需爬 275 階），2027 年 1 月開放預售。",
+            transit: "出約克車站跨過烏茲河步行 15–20 分鐘至大教堂｜車資 £0.00。",
+            ticket: "一般門票 £20（團體自主參觀已洽詢可現場付費）＋ 中央塔樓登塔 £6（預計 2027 年 1 月開放預購 10:15 場次）。",
+            notes: "中央塔樓限 8 歲以上方可參加（需攀爬 275 階螺旋梯且無電梯），4 位小朋友年齡皆符合。",
             mx: 696, my: 72, region: "york",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=York+Railway+Station&destination=York+Minster&travelmode=walking",
             web: "https://yorkminster.org/visit/"
           },
           {
-            id: "d8-3", time: "11:45–13:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            id: "d8-3", time: "11:45–13:00", category: "景點", subType: "景點", mode: "walk",
+            shortTransit: "步行 5 分",
+            summary: "走進哈利波特「斜角巷」原型中世紀木造老街逛街與吃午餐。",
             title: "肉舖街 (The Shambles) 逛街 ＆ 午餐",
             shortName: "約克肉舖街",
-            transit: "從大教堂往南步行約 5 分鐘即達中世紀木造老街｜車資 £0.00",
-            notes: "哈利波特「斜角巷」原型！旁邊有 Shambles Market 美食市集與經典英式下午茶店。",
+            transit: "從大教堂往南步行約 5 分鐘即達中世紀木造老街｜車資 £0.00。",
+            ticket: "免費逛街；周邊 Shambles Market 與餐廳自費用餐。",
+            notes: "街道狹窄古色古香，旁邊有約克鬼魂小店（The York Ghost Merchants）與經典英式下午茶店。",
             mx: 716, my: 108, region: "york",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=York+Minster&destination=Shambles,+York&travelmode=walking",
             web: "https://www.visityork.org/business-directory/the-shambles"
           },
           {
-            id: "d8-4", time: "13:00–15:15", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 8 分",
+            id: "d8-4", time: "13:00–15:15", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 8 分",
+            summary: "登上克利福德塔丘陵城堡遺址，360 度飽覽約克古城紅屋頂全景。",
             title: "克利福德塔 (Clifford's Tower)",
-            transit: "從肉舖街往南步行約 8 分鐘至丘陵城堡遺址｜提前 1 天網購優惠 £9.26（現場 £10.90）",
-            notes: "登上塔頂可 360 度俯瞰約克古城紅屋頂全景；同區亦可選逛 JORVIK 維京中心（2 月維京節）。",
+            transit: "從肉舖街往南步行約 8 分鐘至城堡山丘｜車資 £0.00。",
+            ticket: "提前 1 天官網預購優惠 £9.26（現場購票 £10.90）；同區亦可選逛 JORVIK 維京中心。",
+            notes: "登塔為戶外階梯與觀景平台，冬季風較大請注意防風保暖。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Clifford's+Tower,+York",
             web: "https://www.english-heritage.org.uk/visit/places/cliffords-tower-york/"
           },
           {
-            id: "d8-5", time: "15:15–16:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 5 分",
+            id: "d8-5", time: "15:15–16:00", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "步行 5 分",
+            summary: "漫步英格蘭保存最完好的中世紀約克古城牆步道。",
             title: "約克古城牆 (York City Walls) 漫步",
-            transit: "步行 5 分鐘登上城牆步道｜免費古蹟步道",
-            notes: "英格蘭保存最完好的中世紀城牆（冬季若遇結冰或大風雨，部分路段可能暫停開放）。",
+            transit: "從城堡區步行 5 分鐘登上城牆步道｜車資 £0.00。",
+            ticket: "免費古蹟步道，無需預約。",
+            notes: "冬季若遇結冰、積雪或強風雨，部分城牆路段可能視安全狀況暫停開放。",
             gmap: "https://www.google.com/maps/search/?api=1&query=York+City+Walls",
             web: "https://www.visityork.org/things-to-do/york-city-walls"
           },
           {
-            id: "d8-6", time: "16:00–21:35", category: "自由行", subType: "自由行", mode: "train", modeLabel: "步行 + 回程火車",
+            id: "d8-6", time: "16:00–21:35", category: "自由行", subType: "自由行", mode: "train",
+            shortTransit: "步行 + 19:17 回程火車",
+            summary: "參觀約克車站旁的國家鐵路博物館並用晚餐，搭 19:17 火車返抵倫敦。",
             title: "國家鐵路博物館 ＆ 晚餐 → 19:17 火車返抵倫敦",
-            transit: "步行 18 分至車站後方鐵路博物館（免費，17:00 閉館）→ 19:17 LNER 火車回 King's Cross → 地鐵回住宿 (£3.10)",
-            notes: "展示世界最快蒸汽火車 Mallard 號與皇室專列，鐵道迷與小朋友最愛；請留意 17:00 閉館時間。",
+            transit: "步行 18 分至車站後方鐵路博物館 → 19:17 LNER 國鐵回 King's Cross（21:06 抵達）→ 地鐵回住宿（£3.10）。",
+            ticket: "鐵路博物館免費入場（17:00 閉館）；回程火車票已購票。",
+            notes: "館內展示世界最快蒸汽火車 Mallard 號與維多利亞女王皇室專列，請留意 17:00 準時閉館。",
             gmap: "https://www.google.com/maps/search/?api=1&query=National+Railway+Museum,+York",
             web: "https://www.railwaymuseum.org.uk/"
           }
@@ -2105,10 +2229,14 @@
         title: "全日自由行（格林威治遊船 / 溫莎 / 攝政街購物）",
         items: [
           {
-            id: "d9-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵上限 £8.90",
+            id: "d9-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube",
+            shortTransit: "地鐵每日上限 £8.90",
+            twoForOne: "備選景點適用 2FOR1（格林威治遊船／漢普頓宮／倫敦塔）",
+            summary: "分組彈性探索倫敦近郊或市區購物，晚間 22:05 記得辦理回程班機選位。",
             title: "倫敦全日自由行（分組彈性探索）",
-            transit: "Green Park 站出發（感應刷卡每日上限 £8.90 封頂；若去溫莎城堡需另購火車票）",
-            notes: "推薦選項：① 格林威治天文台＋泰晤士河遊船（適用 2FOR1）；② 溫莎城堡／漢普頓宮；③ 步行逛伯靈頓拱廊街＋Fortnum & Mason＋攝政街！今晚 22:05 記得辦理 2/12 回程班機 48 小時前選位！",
+            transit: "Green Park 站出發（倫敦 Zone 1–2 地鐵與巴士感應刷卡每日上限 £8.90 封頂；若去溫莎城堡需另購火車票）。",
+            ticket: "依各組自選路線購票。※若選擇格林威治泰晤士河遊船、漢普頓宮、倫敦塔或碎片塔，持有效國鐵車票可享 National Rail 2FOR1 買一送一。",
+            notes: "推薦路線：① 格林威治皇家天文台＋遊船；② 溫莎城堡／漢普頓宮；③ 步行逛伯靈頓拱廊街＋Fortnum & Mason＋攝政街！今晚 22:05 開放 2/12 回程班機 48 小時前線上選位。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Royal+Observatory+Greenwich",
             web: "https://www.rmg.co.uk/royal-observatory"
           }
@@ -2121,10 +2249,13 @@
         title: "全日自由行（諾丁丘波多貝羅市集 ＆ 哈洛德百貨）",
         items: [
           {
-            id: "d10-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵約 15 分",
+            id: "d10-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube",
+            shortTransit: "地鐵約 15 分（每日上限 £8.90）",
+            summary: "漫步諾丁丘彩色屋與古董市集，下午前往哈洛德百貨採買伴手禮。",
             title: "倫敦全日自由行（波多貝羅市集 ＋ 哈洛德百貨採買）",
-            transit: "Green Park 搭 Jubilee Line 至 Bond Street 轉 Central Line 至 Notting Hill Gate 站；回程從 Knightsbridge 搭 Piccadilly Line 2 站回 Green Park（£8.90 封頂）",
-            notes: "最後完整採買日！可逛諾丁丘彩色屋、波多貝羅古董市集、海德公園與哈洛德百貨（Harrods），順道採買皇室茶葉伴手禮。",
+            transit: "Green Park 搭 Jubilee Line 至 Bond Street 轉 Central Line 至 Notting Hill Gate 站；回程從 Knightsbridge 搭 Piccadilly Line 2 站直達 Green Park（£8.90 封頂）。",
+            ticket: "市集與百貨免費入場，購物餐飲自費。",
+            notes: "倫敦最後完整採買日！可順道採買皇室茶葉、餅乾伴手禮，晚間回公寓整理大件行李並確認退稅單據。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Portobello+Road+Market,+London",
             web: "https://www.harrods.com/"
           }
@@ -2137,26 +2268,35 @@
         title: "退房補貨 ＆ 搭機平安返抵高雄",
         items: [
           {
-            id: "d11-1", time: "09:00–17:15", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "梅菲爾步行逛街",
+            id: "d11-1", time: "09:00–17:15", category: "自由行", subType: "自由行", mode: "walk",
+            shortTransit: "梅菲爾周邊步行逛街",
+            summary: "辦理公寓退房手續與行李暫存，於龐德街與皮卡迪利做最後補貨。",
             title: "Royal House 退房檢查 ＋ 龐德街 / 皮卡迪利最後補貨",
-            transit: "住宿周邊步行逛街（Fortnum & Mason、Selfridges、龐德街精品區）｜車資 £0.00",
-            notes: "垃圾打包放至樓梯頂端逃生出口門外；確認行李暫存地點，17:00 前務必返回 44 Hertford St 領取全部大件行李。",
+            transit: "住宿周邊步行逛街（Fortnum & Mason、Selfridges、龐德街精品區）｜車資 £0.00。",
+            ticket: "自由逛街採買。",
+            notes: "退房前請將垃圾打包放至樓梯頂端逃生出口門外；17:00 前務必返回 44 Hertford St 領取全部大件行李。",
             gmap: "https://www.google.com/maps/search/?api=1&query=Fortnum+%26+Mason,+Piccadilly,+London",
             web: "https://www.fortnumandmason.com/"
           },
           {
-            id: "d11-2", time: "17:30–18:50", category: "交通", subType: "交通", mode: "tube", modeLabel: "地鐵直達 50 分",
+            id: "d11-2", time: "17:30–18:50", category: "交通", subType: "交通", mode: "tube",
+            shortTransit: "地鐵直達約 50 分",
+            summary: "從 Green Park 站搭藍線地鐵直達希斯洛機場第 3 航廈辦理報到。",
             title: "44 Hertford St 住宿 → 倫敦希斯洛機場 (LHR T3)",
-            transit: "步行 6 分至 Green Park 站 → Piccadilly Line 直達 Heathrow T2 & 3（£5.80，約 50 分鐘）；或預約機場包車",
-            notes: "22:05 起飛建議 19:00 前抵達 T3 辦理退稅與托運；週五傍晚路面易塞車，搭地鐵最準時。",
+            transit: "步行 6 分至 Green Park 站 → Piccadilly Line 直達 Heathrow T2 & 3（成人 £5.80，車程約 50 分鐘）；或預約機場包車。",
+            ticket: "感應式信用卡刷卡進站（或已預約包車）。",
+            notes: "22:05 起飛建議 19:00 前抵達 T3 辦理托運；週五傍晚倫敦市區路面易塞車，搭地鐵最能精準掌控時間。",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Heathrow+Terminal+3&travelmode=transit",
             web: "https://www.heathrow.com/"
           },
           {
-            id: "d11-3", time: "22:05–23:15(+1)", category: "交通", subType: "航班", mode: "flight", modeLabel: "國泰回程返台",
+            id: "d11-3", time: "22:05–23:15(+1)", category: "交通", subType: "航班", mode: "flight",
+            shortTransit: "國泰航空（香港轉機）",
+            summary: "搭乘國泰航空經香港轉機，於 2/13 晚間平安返抵高雄小港機場。",
             title: "倫敦希斯洛 (LHR T3) → 香港轉機 → 高雄小港 (KHH T1)",
-            transit: "02/12 CX254 (22:05-18:45+1) 香港轉機 3h → 02/13 CX448 (21:45-23:15) 返抵高雄小港機場",
-            notes: "退稅與伴手禮液體超過 100ml 務必放入托運行李；平安返抵國門！",
+            transit: "02/12 CX254 (22:05–18:45+1) 香港轉機 3h → 02/13 CX448 (21:45–23:15) 返抵高雄小港機場第 1 航廈。",
+            ticket: "回程機票已開票（2/10 22:05 起開放線上免費選位）。",
+            notes: "超過 100ml 的酒類、果醬、香水等液體伴手禮務必放入托運行李；祝全團平安返抵國門！",
             gmap: "https://www.google.com/maps/search/?api=1&query=Kaohsiung+International+Airport",
             web: "https://www.cathaypacific.com/"
           }
@@ -2367,8 +2507,8 @@
         const isFree = item.category === "自由行";
         const dotClass = isSpot ? "dot-spot" : (isFree ? "dot-free" : "dot-transit");
         const badgeClass = isSpot ? "type-spot" : (isFree ? "type-free" : "type-transit");
-        const badgeLabel = isSpot ? "景點" : (isFree ? "自由行" : item.subType);
-        const cleanModeLabel = stripBrackets(item.modeLabel);
+        const badgeLabel = isSpot ? "【景點】" : (isFree ? "【自由行】" : `【${item.subType}】`);
+        const cleanShortTransit = stripBrackets(item.shortTransit);
 
         const card = document.createElement("article");
         card.className = "tl-item";
@@ -2377,30 +2517,13 @@
           <div class="tl-top">
             <span class="time-badge">${item.time}</span>
             <span class="type-badge ${badgeClass}">${badgeLabel}</span>
-            ${isSpot ? `<span class="must-go-badge">必去</span>` : ""}
-            <span class="transit-pill ${getModeClass(item.mode)}">${cleanModeLabel}</span>
+            <span class="transit-pill ${getModeClass(item.mode)}">${cleanShortTransit}</span>
           </div>
           <h3 class="tl-title">${item.title}</h3>
-          <p class="tl-desc">${item.transit}</p>
-          <div class="tl-footer">
-            <span style="color:var(--text-muted); flex:1 1 200px;">備註：${item.notes}</span>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${isSpot ? `<button type="button" class="mini-btn locate-btn">地圖定位</button>` : ""}
-              <a href="${item.gmap}" target="_blank" rel="noopener" class="mini-btn" onclick="event.stopPropagation()">導航 ↗</a>
-            </div>
-          </div>
+          <p class="tl-desc" style="margin-bottom:0;">${item.summary}</p>
         `;
 
         card.addEventListener("click", () => openInfoModal(item, dayObj.date));
-        const locBtn = card.querySelector(".locate-btn");
-        if (locBtn) {
-          locBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            document.getElementById("map-section").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-            setTimeout(() => focusOnCustomMap(item, dayObj.date), 350);
-          });
-        }
-
         timelineEl.appendChild(card);
       });
     }
@@ -2422,16 +2545,18 @@
       const isFree = item.category === "自由行";
       const badgeClass = isSpot ? "type-spot" : (isFree ? "type-free" : "type-transit");
       const badgeLabel = isSpot ? "【景點】" : (isFree ? "【自由行】" : `【${item.subType}】`);
-      const cleanModeLabel = stripBrackets(item.modeLabel);
+      const cleanShortTransit = stripBrackets(item.shortTransit || item.modeLabel || "");
 
       document.getElementById("modalTags").innerHTML = `
         <span class="type-badge ${badgeClass}">${badgeLabel}</span>
         ${isSpot ? `<span class="must-go-badge">必去</span>` : ""}
-        <span class="transit-pill ${getModeClass(item.mode)}">${cleanModeLabel}</span>
+        ${item.twoForOne ? `<span class="twofor1-badge">${item.twoForOne}</span>` : ""}
+        ${cleanShortTransit ? `<span class="transit-pill ${getModeClass(item.mode)}">${cleanShortTransit}</span>` : ""}
       `;
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalDateTime").textContent = `日期：${dateStr} ｜ 時段：${item.time}`;
       document.getElementById("modalTransit").textContent = item.transit;
+      document.getElementById("modalTicket").textContent = item.ticket || "依現場或官網公告為準";
       document.getElementById("modalNotes").textContent = item.notes;
       document.getElementById("modalGmapLink").href = item.gmap;
       document.getElementById("modalWebLink").href = item.web || item.gmap;
@@ -2614,11 +2739,12 @@
       homeGroup.addEventListener("click", (e) => {
         e.stopPropagation();
         openInfoModal({
-          category: "交通", subType: "住宿基地", mode: "walk", modeLabel: "住宿圓心",
+          category: "交通", subType: "住宿基地", mode: "walk", shortTransit: "住宿圓心",
           title: HOME_BASE.name,
           time: "2027/02/02 – 02/12（連住 10 晚）",
-          transit: "Green Park 站步行 6 分鐘（有電梯）｜Hyde Park Corner 站步行 7 分鐘",
-          notes: "地址：44 Hertford St, London W1J 7DP｜門鎖密碼 mcr54321｜步行 2 分鐘即達 Little Waitrose 超市。",
+          transit: "Green Park 站步行 6 分鐘（有電梯）｜Hyde Park Corner 站步行 7 分鐘｜車資 £0.00",
+          ticket: "已預訂連住 10 晚（2027/02/02 16:00 起入住）",
+          notes: "地址：44 Hertford St, London W1J 7DP｜步行 2 分鐘即達 Little Waitrose 超市；嚴禁網購寄送包裹。",
           gmap: HOME_BASE.gmap,
           web: "https://www.trip.com/w/oOL3bJAJJX2"
         }, "住宿大本營");
@@ -2638,7 +2764,7 @@
       mapSidebar.appendChild(homeCard);
 
       filteredSpots.forEach((spot, idx) => {
-        const cleanMode = stripBrackets(spot.modeLabel);
+        const cleanMode = stripBrackets(spot.shortTransit);
         const pCard = document.createElement("div");
         pCard.className = "poi-card" + (highlightedPinId === spot.id ? " selected" : "");
         pCard.innerHTML = `
