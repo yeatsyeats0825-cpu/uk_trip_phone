@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>2027英國行｜倫敦・牛津・約克 12日家庭旅遊導覽手冊</title>
+  <!-- Google Fonts: Huninn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FFFCF6;
+      --bg-oatmeal: #F8F7F4;
+      --border-ink: #3E3A39;
+      --border-subtle: #E2DFD7;
+      --navy-spot: #1F3A52;
+      --navy-light: #EBF1F6;
+      --sand-free: #C89B54;
+      --sand-dark: #8C6424;
+      --sand-light: #FDF6EA;
+      --crimson-home: #9E3333;
+      --crimson-light: #FCEEEE;
+      --sage-transit: #4A6B5D;
+      --sage-light: #EDF4F0;
+      --text-main: #3E3A39;
+      --text-muted: #6E6865;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-hard: 3px 3px 0px #3E3A39;
+      --shadow-hard-sm: 2px 2px 0px #3E3A39;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Huninn', -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#E2DFD7 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding-top: calc(66px + var(--safe-top));
+      padding-bottom: calc(56px + var(--safe-bottom));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      overflow-x: clip;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    h1, h2, h3, h4, p, .tl-title, .tl-desc, .hero-sub, .stay-box div {
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, .section-title {
+      text-wrap: balance;
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Keyframe Animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(0.8deg); }
+    }
+    @keyframes gentleBus {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes ferrisSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.96); opacity: 0.65; }
+      60% { transform: scale(1.012); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .anim-float { animation: gentleFloat 4.2s ease-in-out infinite; }
+    .anim-bus { animation: gentleBus 3.5s ease-in-out infinite; }
+    .anim-wheel { transform-origin: 185px 92px; animation: ferrisSpin 28s linear infinite; }
+    .bounce-enter { animation: popBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .pin-highlight { animation: pinPulse 1.4s ease-in-out infinite; }
+
+    .inline-ico {
+      display: inline-block;
+      vertical-align: -2px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Fixed Top Navigation (Mobile-First) */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: var(--bg-paper);
+      border-bottom: 3px solid var(--border-ink);
+      min-height: 60px;
+      padding-top: var(--safe-top);
+      padding-left: calc(10px + var(--safe-left));
+      padding-right: calc(10px + var(--safe-right));
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      width: 100%;
+      height: 58px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--border-ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--border-ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+      transform: translateY(-1px);
+    }
+
+    .motion-toggle {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 9px;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .motion-toggle.is-reduced {
+      background: var(--sand-light);
+      color: var(--sand-dark);
+      border-color: var(--sand-dark);
+    }
+
+    /* Main Container (Mobile-First Padding) */
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    section {
+      scroll-margin-top: calc(74px + var(--safe-top));
+      margin-bottom: 28px;
+    }
+
+    /* Hand-drawn Card Base */
+    .sketch-card {
+      background-color: var(--bg-paper);
+      border: 3px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 16px;
+    }
+
+    .oat-panel {
+      background-color: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1.22rem, 4.2vw, 1.5rem);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--border-ink);
+    }
+    .section-title svg {
+      flex-shrink: 0;
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--navy-spot);
+      color: #FFFCF6;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      white-space: nowrap;
+    }
+
+    /* HERO SECTION (Mobile-First Stacked) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--sand-light);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--sand-dark);
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+
+    .hero-title {
+      font-size: clamp(1.6rem, 6.5vw, 2.2rem);
+      line-height: 1.28;
+      margin: 0 0 8px 0;
+      color: var(--navy-spot);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.92rem, 3.6vw, 1.02rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0 0 16px 0;
+    }
+
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto repeat(4, minmax(0, 1fr)) auto repeat(4, minmax(0, 1fr)) auto repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-oatmeal);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .cd-item {
+      grid-column: span 4;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: clamp(1.3rem, 5vw, 1.65rem);
+      font-weight: 700;
+      color: var(--navy-spot);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .cd-sep {
+      font-size: 1.1rem;
+      color: var(--border-ink);
+      text-align: center;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFCF6;
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .dot-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-ink);
+      flex-shrink: 0;
+    }
+
+    .hero-illus-wrap {
+      background: var(--bg-oatmeal);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-illus-wrap svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    /* FLIGHT CARDS (Mobile-First Single Column) */
+    .flight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .flight-ticket {
+      background: var(--bg-paper);
+      border: 3px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard-sm);
+      overflow: hidden;
+    }
+
+    .flight-head {
+      padding: 10px 14px;
+      border-bottom: 2.5px solid var(--border-ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .flight-head.outbound { background: var(--navy-light); color: var(--navy-spot); }
+    .flight-head.inbound { background: var(--sand-light); color: var(--sand-dark); }
+
+    .flight-body {
+      padding: 12px 14px;
+    }
+
+    .leg-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .leg-row + .leg-row {
+      border-top: 2px dashed var(--border-subtle);
+      margin-top: 6px;
+      padding-top: 12px;
+    }
+
+    .port-code {
+      font-size: clamp(1.12rem, 4.4vw, 1.35rem);
+      font-weight: 700;
+      color: var(--border-ink);
+      line-height: 1.25;
+    }
+    .port-name {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .port-time {
+      font-size: 0.84rem;
+      color: var(--navy-spot);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .flight-mid {
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .flight-no {
+      display: inline-block;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .layover-pill {
+      margin: 8px 0;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 6px 10px;
+      color: var(--text-muted);
+    }
+
+    /* ITINERARY SECTION */
+    .day-tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px 2px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      background: var(--bg-paper);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 7px 12px;
+      min-height: 44px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+    }
+    .day-tab:hover {
+      transform: translateY(-2px);
+    }
+    .day-tab.active {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+      box-shadow: var(--shadow-hard-sm);
+      transform: translateY(-2px);
+    }
+    .day-tab .dt-day {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .day-tab .dt-date {
+      display: block;
+      font-size: 0.74rem;
+      line-height: 1.3;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+
+    /* ===== 滑動英國雙層小巴士 ===== */
+    .day-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      min-width: 100%;
+      width: max-content;
+    }
+    .bus-lane {
+      position: relative;
+      height: 50px;
+      margin-bottom: 2px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .bus-road {
+      position: absolute;
+      left: 0; right: 0; bottom: 4px;
+      height: 9px;
+      border-radius: 5px;
+      background: var(--border-ink);
+    }
+    .bus-road::after {
+      content: "";
+      position: absolute;
+      left: 6px; right: 6px; top: 50%;
+      height: 0;
+      border-top: 2px dashed #FFFCF6;
+      transform: translateY(-50%);
+      opacity: 0.9;
+    }
+    .bus {
+      position: absolute;
+      left: 0;
+      bottom: 11px;
+      width: 56px;
+      height: 42px;
+      pointer-events: none;
+      transition: left 0.62s cubic-bezier(0.45, 0.05, 0.25, 1);
+      will-change: left;
+    }
+    .bus.no-anim { transition: none; }
+    .bus-body {
+      width: 100%; height: 100%;
+      transform-origin: 50% 100%;
+      transition: transform 0.3s ease;
+    }
+    .bus-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .bus.face-left .bus-body { transform: scaleX(-1); }
+    .bus .bus-bob { transform-origin: 29px 40px; }
+    .bus.driving .bus-bob { animation: busBounce 0.24s ease-in-out infinite; }
+    .bus.cruising .bus-bob { animation: busBounce 0.3s ease-in-out infinite; }
+    .bus .bus-wheel { transform-box: fill-box; transform-origin: center; }
+    .bus.driving .bus-wheel, .bus.cruising .bus-wheel { animation: wheelRoll 0.35s linear infinite; }
+    @keyframes busBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-3px) rotate(-1.6deg); }
+      60% { transform: translateY(-1px) rotate(1.2deg); }
+    }
+    @keyframes wheelRoll {
+      to { transform: rotate(360deg); }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      cursor: pointer;
+      background: var(--bg-paper);
+      color: var(--border-ink);
+      white-space: nowrap;
+    }
+    .cat-chip.active[data-cat="all"] { background: var(--border-ink); color: #FFFCF6; }
+    .cat-chip.active[data-cat="景點"] { background: var(--navy-spot); color: #FFFCF6; }
+    .cat-chip.active[data-cat="自由行"] { background: var(--sand-free); color: #FFFCF6; }
+    .cat-chip.active[data-cat="交通"] { background: var(--sage-transit); color: #FFFCF6; }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      background: var(--border-ink);
+      border-radius: 3px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--bg-paper);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .tl-item:hover {
+      transform: translateX(2px);
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -21px;
+      top: 16px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border-ink);
+      background: var(--bg-paper);
+    }
+    .tl-dot.dot-spot { background: var(--navy-spot); }
+    .tl-dot.dot-free { background: var(--sand-free); }
+    .tl-dot.dot-transit { background: var(--sage-transit); }
+    .tl-dot.dot-stay { background: var(--crimson-home); }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      white-space: nowrap;
+    }
+    .type-spot { background: var(--navy-spot); color: #FFFCF6; }
+    .type-free { background: var(--sand-light); color: var(--sand-dark); border-color: var(--sand-dark); }
+    .type-transit { background: var(--sage-light); color: var(--sage-transit); border-color: var(--sage-transit); }
+    .type-stay { background: var(--crimson-light); color: var(--crimson-home); border-color: var(--crimson-home); }
+
+    .must-go-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #D94E4E;
+      color: #FFFCF6;
+      font-size: 0.76rem;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-ink);
+      white-space: nowrap;
+    }
+
+    .transit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-ink);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .tr-walk { background: #E9F3EC; color: #2D5A3C; }
+    .tr-tube { background: #E8EFF7; color: #1F3A52; }
+    .tr-train { background: #F5EBF6; color: #5B2C6F; }
+    .tr-bus { background: #FDF0E6; color: #9C4221; }
+    .tr-flight { background: #EBF5FB; color: #1B4F72; }
+
+    .tl-title {
+      font-size: clamp(1rem, 3.9vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 4px 0;
+      color: var(--border-ink);
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 4px 0 8px 0;
+    }
+
+    .tl-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1.5px dashed var(--border-subtle);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      min-height: 32px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.25;
+      color: var(--border-ink);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+    }
+
+    /* SELF-DRAWN INTERACTIVE VECTOR MAP SECTION (Mobile-First) */
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .map-region-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .region-btn {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .region-btn.active {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      background: var(--bg-oatmeal);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+    }
+
+    .leg-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid var(--border-ink);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .svg-map-shell {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border: 3px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      background: #F4F2EC;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #customVectorMap {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #customVectorMap:active {
+      cursor: grabbing;
+    }
+
+    .map-zoom-controls {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-paper);
+      color: var(--border-ink);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-btn:hover {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+    }
+
+    .map-hint-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      right: 54px;
+      background: rgba(255, 252, 246, 0.94);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .map-sidebar {
+      background: var(--bg-oatmeal);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poi-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .poi-card:hover, .poi-card.selected {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .map-pin-node {
+      cursor: pointer;
+    }
+    .map-pin-node:hover .pin-circle {
+      stroke-width: 3.5px;
+    }
+
+    /* MODAL / INFO CARD POPUP (iOS Safe Area) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 58, 57, 0.52);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .info-modal {
+      background: var(--bg-paper);
+      border: 3px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      box-shadow: 5px 5px 0px #3E3A39;
+      max-width: 480px;
+      width: 100%;
+      max-height: 86dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 16px;
+      position: relative;
+      animation: popBounce 0.28s ease;
+    }
+
+    .modal-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border-ink);
+      background: var(--bg-oatmeal);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-row {
+      margin: 10px 0;
+      padding: 10px 12px;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .gmap-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      min-height: 44px;
+      background: var(--navy-spot);
+      color: #FFFCF6;
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.94rem;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    /* CHECKLIST & STAY SECTION (Mobile-First) */
+    .list-stay-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .add-todo-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .todo-input {
+      flex: 1 1 190px;
+      padding: 9px 13px;
+      min-height: 42px;
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-paper);
+    }
+
+    .add-btn {
+      background: var(--navy-spot);
+      color: #FFFCF6;
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      min-height: 42px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .todo-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .todo-item.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+    .todo-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--navy-spot);
+      cursor: pointer;
+    }
+
+    .stay-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stay-box {
+      background: var(--bg-oatmeal);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .stay-box.warn {
+      background: var(--crimson-light);
+      border-color: var(--crimson-home);
+    }
+
+    /* Tablet (iPad) & Desktop Scaling without Layout Breakage */
+    @media (min-width: 640px) {
+      html { font-size: 15.5px; }
+      .container { padding: 16px 20px; }
+      .sketch-card { padding: 20px; }
+      .nav-btn { padding: 6px 13px; font-size: 0.9rem; }
+      .motion-toggle { padding: 6px 11px; font-size: 0.8rem; }
+      .svg-map-shell { height: 400px; }
+      .map-hint-pill { right: auto; font-size: 0.78rem; }
+    }
+
+    @media (min-width: 900px) {
+      html { font-size: 16px; }
+      section { margin-bottom: 38px; }
+      .sketch-card { padding: 22px; box-shadow: 4px 4px 0px #3E3A39; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+      .flight-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .map-workspace { grid-template-columns: 1.45fr 0.85fr; gap: 16px; }
+      .svg-map-shell { height: 500px; }
+      .map-sidebar { height: 500px; max-height: none; }
+      .list-stay-grid { grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand-badge">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="26" height="22" rx="6" fill="#1F3A52" stroke="#3E3A39" stroke-width="2.5"/>
+          <path d="M3 16H29M16 5V27" stroke="#FFFCF6" stroke-width="4"/>
+          <path d="M3 16H29M16 5V27" stroke="#9E3333" stroke-width="2"/>
+        </svg>
+        <span>UK 2027</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽選單">
+        <a href="#home" class="nav-btn active">首頁</a>
+        <a href="#itinerary" class="nav-btn">行程</a>
+        <a href="#map-section" class="nav-btn">地圖</a>
+        <a href="#checklist" class="nav-btn">清單</a>
+      </nav>
+      <button id="motionBtn" class="motion-toggle" type="button" title="切換動畫效果">動態：開啟</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="sketch-card">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <svg width="18" height="14" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="22" height="16" rx="3" fill="#1F3A52" stroke="#3E3A39" stroke-width="2"/>
+              <path d="M1 9H23M12 1V17" stroke="#FFFCF6" stroke-width="3.2"/>
+              <path d="M1 9H23M12 1V17" stroke="#9E3333" stroke-width="1.6"/>
+            </svg>
+            倫敦 ・ 牛津 ・ 約克 ｜ 2027/02/02 – 02/13
+          </div>
+          <h1 class="hero-title">2027英國行</h1>
+          <p class="hero-sub">以梅菲爾皇家公寓（Royal House）為圓心，輕鬆串聯皇室地標、世界級博物館與雙城火車小旅行。</p>
+
+          <!-- Countdown Timer -->
+          <div class="countdown-box" aria-label="出發倒數計時">
+            <div class="cd-item">
+              <span class="cd-num" id="cd-days">--</span>
+              <span class="cd-label">天</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item">
+              <span class="cd-num" id="cd-hours">--</span>
+              <span class="cd-label">時</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item">
+              <span class="cd-num" id="cd-mins">--</span>
+              <span class="cd-label">分</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item">
+              <span class="cd-num" id="cd-secs">--</span>
+              <span class="cd-label">秒</span>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <span class="stat-chip">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="#1F3A52"/><circle cx="14" cy="8" r="2.5" fill="#C89B54"/><path d="M2 17C2 14 4.5 12 7 12C9.5 12 12 14 12 17" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/><path d="M11 17C11 14.5 12.5 13 14.5 13C16.5 13 18 14.5 18 17" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></svg>
+              全團 20 人（16大＋4童）
+            </span>
+            <span class="stat-chip">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9L10 3L17 9V17H12V12H8V17H3V9Z" fill="#9E3333" stroke="#3E3A39" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              基地：Green Park 站旁
+            </span>
+            <span class="stat-chip">
+              <i class="dot-swatch" style="background:var(--navy-spot);"></i> 景點必去 vs <i class="dot-swatch" style="background:var(--sand-free);"></i> 自由行
+            </span>
+          </div>
+        </div>
+
+        <!-- Custom Hand-drawn Style SVG Illustration -->
+        <div class="hero-illus-wrap">
+          <svg width="100%" height="230" viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="英國倫敦手繪風插畫：大笨鐘、倫敦眼與雙層巴士">
+            <g class="anim-float">
+              <path d="M46 46C46 39 52 34 59 34C64 34 68 37 70 41C72 39 75 38 78 38C84 38 89 43 89 49H46V46Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M242 36C242 30 247 26 253 26C257 26 261 28 263 32C265 30 268 29 271 29C276 29 280 33 280 38H242V36Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+
+            <g>
+              <line x1="185" y1="92" x2="155" y2="176" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+              <line x1="185" y1="92" x2="215" y2="176" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+              <g class="anim-wheel">
+                <circle cx="185" cy="92" r="52" fill="none" stroke="#1F3A52" stroke-width="3"/>
+                <circle cx="185" cy="92" r="38" fill="none" stroke="#3E3A39" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="185" y1="40" x2="185" y2="144" stroke="#3E3A39" stroke-width="1.8"/>
+                <line x1="133" y1="92" x2="237" y2="92" stroke="#3E3A39" stroke-width="1.8"/>
+                <line x1="148" y1="55" x2="222" y2="129" stroke="#3E3A39" stroke-width="1.8"/>
+                <line x1="222" y1="55" x2="148" y2="129" stroke="#3E3A39" stroke-width="1.8"/>
+                <circle cx="185" cy="40" r="5" fill="#C89B54" stroke="#3E3A39" stroke-width="2"/>
+                <circle cx="185" cy="144" r="5" fill="#C89B54" stroke="#3E3A39" stroke-width="2"/>
+                <circle cx="133" cy="92" r="5" fill="#C89B54" stroke="#3E3A39" stroke-width="2"/>
+                <circle cx="237" cy="92" r="5" fill="#C89B54" stroke="#3E3A39" stroke-width="2"/>
+              </g>
+              <circle cx="185" cy="92" r="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+            </g>
+
+            <g>
+              <rect x="64" y="76" width="44" height="100" rx="4" fill="#E8D8B9" stroke="#3E3A39" stroke-width="3"/>
+              <polygon points="62,76 86,34 110,76" fill="#1F3A52" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="86" y1="22" x2="86" y2="34" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+              <rect x="68" y="84" width="36" height="36" rx="6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+              <circle cx="86" cy="102" r="13" fill="#FDF6EA" stroke="#3E3A39" stroke-width="2.5"/>
+              <path d="M86 94V102L92 105" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="74" y1="130" x2="74" y2="166" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="86" y1="130" x2="86" y2="166" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="98" y1="130" x2="98" y2="166" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <g class="anim-bus">
+              <rect x="218" y="128" width="84" height="44" rx="10" fill="#B83B3B" stroke="#3E3A39" stroke-width="3"/>
+              <line x1="218" y1="150" x2="302" y2="150" stroke="#3E3A39" stroke-width="2.5"/>
+              <rect x="226" y="134" width="14" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="245" y="134" width="14" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="264" y="134" width="14" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="283" y="134" width="12" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="226" y="155" width="16" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="247" y="155" width="16" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <rect x="268" y="155" width="16" height="10" rx="2" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+              <circle cx="238" cy="173" r="8" fill="#3E3A39"/>
+              <circle cx="238" cy="173" r="3.5" fill="#FFFCF6"/>
+              <circle cx="284" cy="173" r="8" fill="#3E3A39"/>
+              <circle cx="284" cy="173" r="3.5" fill="#FFFCF6"/>
+            </g>
+
+            <line x1="24" y1="178" x2="316" y2="178" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 194C52 188 68 200 84 194C100 188 116 200 132 194C148 188 164 200 180 194C196 188 212 200 228 194C244 188 260 200 276 194C292 188 302 196 310 194" stroke="#1F3A52" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 208C74 202 90 214 106 208C122 202 138 214 154 208C170 202 186 214 202 208C218 202 234 214 250 208C266 202 278 210 288 208" stroke="#4A6B5D" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FLIGHT CARDS -->
+    <section id="flights">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M4 18L28 10L22 20L15 19L11 24L10 18L4 18Z" fill="#C89B54" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+          國泰航空航班資訊
+        </h2>
+        <span class="title-pill">起飛前 48 小時開放線上選位</span>
+      </div>
+
+      <div class="flight-grid">
+        <!-- Outbound -->
+        <div class="flight-ticket">
+          <div class="flight-head outbound">
+            <span>
+              <svg class="inline-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 16L22 9L17 17L11 16L8 20L7 16L2 16Z" fill="#1F3A52" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg>
+              去程航班 ｜ 2027/02/02 (週二)
+            </span>
+            <span>經濟艙 Economy</span>
+          </div>
+          <div class="flight-body">
+            <div class="leg-row">
+              <div>
+                <div class="port-code">KHH T1</div>
+                <div class="port-name">高雄小港機場 第1航廈</div>
+                <div class="port-time">02/02 06:55 出發</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-no">CX449</div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">1h 40m</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="port-code">HKG T1</div>
+                <div class="port-name">香港國際機場 第1航廈</div>
+                <div class="port-time">02/02 08:35 抵達</div>
+              </div>
+            </div>
+
+            <div class="layover-pill">香港機場轉機時間：2 小時 05 分（去程選位：1/31 06:55 開放）</div>
+
+            <div class="leg-row">
+              <div>
+                <div class="port-code">HKG T1</div>
+                <div class="port-name">香港國際機場 第1航廈</div>
+                <div class="port-time">02/02 10:40 出發</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-no">CX239</div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">14h 40m</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="port-code">LHR T3</div>
+                <div class="port-name">倫敦希斯洛 第3航廈</div>
+                <div class="port-time">02/02 17:20 抵達</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inbound -->
+        <div class="flight-ticket">
+          <div class="flight-head inbound">
+            <span>
+              <svg class="inline-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 10L22 17L17 9L11 10L8 6L7 10L2 10Z" fill="#C89B54" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg>
+              回程航班 ｜ 2027/02/12 (五) – 02/13 (六)
+            </span>
+            <span>經濟艙 Economy</span>
+          </div>
+          <div class="flight-body">
+            <div class="leg-row">
+              <div>
+                <div class="port-code">LHR T3</div>
+                <div class="port-name">倫敦希斯洛 第3航廈</div>
+                <div class="port-time">02/12 22:05 出發</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-no">CX254</div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">12h 40m</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="port-code">HKG T1</div>
+                <div class="port-name">香港國際機場 第1航廈</div>
+                <div class="port-time">02/13 18:45 抵達</div>
+              </div>
+            </div>
+
+            <div class="layover-pill">香港機場轉機時間：3 小時 00 分（回程選位：2/10 22:05 開放）</div>
+
+            <div class="leg-row">
+              <div>
+                <div class="port-code">HKG T1</div>
+                <div class="port-name">香港國際機場 第1航廈</div>
+                <div class="port-time">02/13 21:45 出發</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-no">CX448</div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">1h 30m</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="port-code">KHH T1</div>
+                <div class="port-name">高雄小港機場 第1航廈</div>
+                <div class="port-time">02/13 23:15 抵達</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DAILY ITINERARY SECTION -->
+    <section id="itinerary" class="sketch-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="24" height="22" rx="5" fill="#F8F7F4" stroke="#3E3A39" stroke-width="2.5"/>
+            <path d="M4 12H28" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="11" cy="18" r="2" fill="#1F3A52"/>
+            <circle cx="16" cy="18" r="2" fill="#C89B54"/>
+            <circle cx="21" cy="18" r="2" fill="#1F3A52"/>
+          </svg>
+          每日行程時間軸
+        </h2>
+        <span style="font-size:0.82rem; color:var(--text-muted);">點擊卡片可開啟資訊卡與 Google Maps</span>
+      </div>
+
+      <!-- Day Switcher Tabs -->
+      <div class="day-tabs-scroll" id="dayTabs" role="tablist" aria-label="選擇行程日期"></div>
+
+      <!-- Category Filter & Summary -->
+      <div class="filter-bar">
+        <div class="cat-filters" id="catFilters">
+          <button type="button" class="cat-chip active" data-cat="all">全部項目</button>
+          <button type="button" class="cat-chip" data-cat="景點"><i class="dot-swatch" style="background:var(--navy-spot);"></i> 景點（必去）</button>
+          <button type="button" class="cat-chip" data-cat="自由行"><i class="dot-swatch" style="background:var(--sand-free);"></i> 自由行</button>
+          <button type="button" class="cat-chip" data-cat="交通"><i class="dot-swatch" style="background:var(--sage-transit);"></i> 交通／住宿</button>
+        </div>
+        <div id="daySummaryText" style="font-size:0.84rem; color:var(--navy-spot); font-weight:700;"></div>
+      </div>
+
+      <!-- Timeline Container -->
+      <div id="timelineContainer" class="timeline-list"></div>
+    </section>
+
+    <!-- 4. SELF-DRAWN GOOGLE-STYLE VECTOR MAP SECTION -->
+    <section id="map-section" class="sketch-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4C11.5 4 8 7.5 8 12C8 18 16 28 16 28C16 28 24 18 24 12C24 7.5 20.5 4 16 4Z" fill="#1F3A52" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="16" cy="12" r="3.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/>
+          </svg>
+          英國行程區域與交通地圖
+        </h2>
+        <div class="map-legend">
+          <span><i class="leg-dot" style="background:var(--crimson-home);"></i>Royal House 住宿</span>
+          <span><i class="leg-dot" style="background:var(--navy-spot);"></i>主要行程景點（必去）</span>
+        </div>
+      </div>
+
+      <div class="map-controls">
+        <div class="map-region-btns" id="mapRegionBtns">
+          <button type="button" class="region-btn active" data-focus="london">倫敦市區生活圈</button>
+          <button type="button" class="region-btn" data-focus="uk">全英國總覽（含牛津・約克）</button>
+          <button type="button" class="region-btn" data-focus="oxford">牛津＆布倫海姆宮</button>
+          <button type="button" class="region-btn" data-focus="york">約克古城區</button>
+          <button type="button" class="region-btn" data-focus="selected-day">僅看目前選定日期路線</button>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <div class="svg-map-shell" id="svgMapShell">
+          <svg id="customVectorMap" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自繪英國倫敦、牛津與約克互動行程地圖">
+            <g id="mapViewportGroup">
+              <rect x="-400" y="-400" width="1600" height="1400" fill="#F4F2EC"/>
+
+              <!-- LONDON CITY LAYER -->
+              <g id="layer-london">
+                <path d="M135 235 Q165 225 220 232 L228 292 Q175 298 135 288 Z" fill="#DCEAD9" stroke="#B7CEB2" stroke-width="2"/>
+                <text x="178" y="266" font-size="11" fill="#4A6B5D" text-anchor="middle">Hyde Park 海德公園</text>
+
+                <path d="M242 268 L286 262 L292 294 L250 302 Z" fill="#DCEAD9" stroke="#B7CEB2" stroke-width="2"/>
+                <path d="M294 304 L352 300 L356 322 L292 325 Z" fill="#DCEAD9" stroke="#B7CEB2" stroke-width="2"/>
+                <text x="268" y="285" font-size="9.5" fill="#4A6B5D" text-anchor="middle">Green Park</text>
+
+                <path d="M250 110 Q285 98 320 112 Q325 145 285 152 Q248 145 250 110 Z" fill="#DCEAD9" stroke="#B7CEB2" stroke-width="2"/>
+                <text x="285" y="132" font-size="10" fill="#4A6B5D" text-anchor="middle">Regent's Park</text>
+
+                <path d="M110 430 Q220 425 285 405 Q340 385 375 335 Q405 280 465 272 Q545 268 625 295 Q700 315 780 305"
+                      fill="none" stroke="#B8D8EB" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M110 430 Q220 425 285 405 Q340 385 375 335 Q405 280 465 272 Q545 268 625 295 Q700 315 780 305"
+                      fill="none" stroke="#8FBAD4" stroke-width="2" stroke-dasharray="10 6" stroke-linecap="round"/>
+                <text x="455" y="276" font-size="11" fill="#3B6E8C" font-weight="bold">River Thames 泰晤士河</text>
+
+                <line x1="364" y1="330" x2="394" y2="342" stroke="#3E3A39" stroke-width="4"/>
+                <line x1="505" y1="258" x2="505" y2="286" stroke="#3E3A39" stroke-width="3.5"/>
+                <line x1="628" y1="280" x2="620" y2="310" stroke="#3E3A39" stroke-width="4.5"/>
+
+                <path d="M145 215 L335 205 L440 198 L545 212" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+                <path d="M145 215 L335 205 L440 198 L545 212" fill="none" stroke="#E2DFD7" stroke-width="1.5"/>
+                <text x="275" y="199" font-size="9.5" fill="#7D7773">Oxford Street 牛津街</text>
+
+                <path d="M225 282 L315 245 L385 256 L485 225 L560 228" fill="none" stroke="#FDF3D7" stroke-width="7" stroke-linecap="round"/>
+                <path d="M225 282 L315 245 L385 256 L485 225 L560 228" fill="none" stroke="#DFC994" stroke-width="1.2"/>
+
+                <path d="M280 355 L365 335 L378 265 L350 205" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M350 205 L335 135 L322 72" fill="none" stroke="#FDF3D7" stroke-width="6" stroke-linecap="round"/>
+                <path d="M140 315 L225 282" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+
+                <path d="M165 172 L95 135" fill="none" stroke="#8C6424" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <path d="M405 128 L435 68" fill="none" stroke="#1F3A52" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+                <text x="232" y="242" font-size="11" fill="#6E6865" font-weight="bold">MAYFAIR 梅菲爾</text>
+                <text x="342" y="232" font-size="10.5" fill="#6E6865">SOHO / 蘇活區</text>
+                <text x="322" y="368" font-size="10.5" fill="#6E6865">WESTMINSTER 西敏區</text>
+                <text x="530" y="200" font-size="10.5" fill="#6E6865">CITY OF LONDON 金融城</text>
+                <text x="535" y="348" font-size="10.5" fill="#6E6865">SOUTHWARK 南岸區</text>
+                <text x="122" y="345" font-size="10.5" fill="#6E6865">SOUTH KENSINGTON</text>
+                <text x="335" y="65" font-size="10.5" fill="#6E6865">CAMDEN 肯頓區</text>
+
+                <g transform="translate(165, 172)">
+                  <rect x="-42" y="-11" width="84" height="20" rx="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.8"/>
+                  <text x="0" y="3" font-size="9.5" fill="#3E3A39" text-anchor="middle">Paddington 站</text>
+                </g>
+                <g transform="translate(405, 128)">
+                  <rect x="-44" y="-11" width="88" height="20" rx="10" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.8"/>
+                  <text x="0" y="3" font-size="9.5" fill="#3E3A39" text-anchor="middle">King's Cross 站</text>
+                </g>
+              </g>
+
+              <!-- OXFORD & YORK INSET CARDS -->
+              <g id="layer-regional-cards">
+                <g id="card-oxford" transform="translate(22, 18)">
+                  <rect x="0" y="0" width="215" height="145" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+                  <rect x="0" y="0" width="215" height="28" rx="14" fill="#EBF1F6" stroke="#3E3A39" stroke-width="2.5"/>
+                  <text x="14" y="18" font-size="11" fill="#1F3A52" font-weight="bold">牛津 ＆ 布倫海姆宮（Day 3 往西 1h）</text>
+                  <path d="M18 110 Q95 100 195 125" fill="none" stroke="#B8D8EB" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M55 58 L145 102" fill="none" stroke="#DFC994" stroke-width="4" stroke-dasharray="4 3"/>
+                  <text x="98" y="75" font-size="9" fill="#8C6424">公車 S3/S7 (35分)</text>
+                </g>
+
+                <g id="card-york" transform="translate(555, 18)">
+                  <rect x="0" y="0" width="222" height="158" rx="16" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+                  <rect x="0" y="0" width="222" height="28" rx="14" fill="#EBF1F6" stroke="#3E3A39" stroke-width="2.5"/>
+                  <text x="14" y="18" font-size="11" fill="#1F3A52" font-weight="bold">約克古城區（Day 8 往北 1h46m）</text>
+                  <path d="M72 34 Q82 95 95 150" fill="none" stroke="#B8D8EB" stroke-width="9" stroke-linecap="round"/>
+                  <rect x="102" y="42" width="98" height="98" rx="14" fill="none" stroke="#B7CEB2" stroke-width="3" stroke-dasharray="5 3"/>
+                  <text x="195" y="148" font-size="8.5" fill="#4A6B5D" text-anchor="end">約克古城牆範圍</text>
+                </g>
+              </g>
+
+              <g id="mapRoutesLayer"></g>
+              <g id="mapPinsLayer"></g>
+            </g>
+          </svg>
+
+          <div class="map-hint-pill">拖曳平移 ｜ 右下角 ＋／－ 縮放 ｜ 點擊圖釘看資訊卡</div>
+          <div class="map-zoom-controls">
+            <button type="button" class="zoom-btn" id="zoomInBtn" title="放大地圖">＋</button>
+            <button type="button" class="zoom-btn" id="zoomOutBtn" title="縮小地圖">－</button>
+            <button type="button" class="zoom-btn" id="zoomResetBtn" title="重設視角" style="font-size:0.78rem;">重設</button>
+          </div>
+        </div>
+
+        <div class="map-sidebar" id="mapSidebar"></div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKLIST & ACCOMMODATION SECTION -->
+    <section id="checklist" class="list-stay-grid">
+      <div class="sketch-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="5" y="4" width="22" height="24" rx="5" fill="#FDF6EA" stroke="#3E3A39" stroke-width="2.5"/>
+              <path d="M10 13L14 17L22 9" stroke="#1F3A52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="10" y1="22" x2="22" y2="22" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            行前待辦清單
+          </h2>
+          <span id="todoProgress" class="title-pill">0 / 0 完成</span>
+        </div>
+
+        <form class="add-todo-form" id="addTodoForm">
+          <input type="text" id="newTodoInput" class="todo-input" placeholder="新增待辦項目（例如：換英鎊現鈔、買轉接頭）" required />
+          <button type="submit" class="add-btn">＋ 新增</button>
+        </form>
+
+        <div class="todo-items" id="todoList"></div>
+      </div>
+
+      <div class="sketch-card">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M4 15L16 5L28 15V27H20V19H12V27H4V15Z" fill="#9E3333" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            倫敦住宿基地資訊
+          </h2>
+          <span class="title-pill" style="background:var(--crimson-home);">連住 10 晚</span>
+        </div>
+
+        <div class="stay-kv">
+          <div class="stay-box">
+            <strong>皇家梅菲爾公寓 Royal House</strong>
+            <div style="color:var(--text-muted); margin-top:4px;">
+              地址：44 Hertford St, London W1J 7DP, UK<br>
+              入住：2027/02/02 (二) 16:00 起 ｜ 退房：2027/02/12 (五)
+            </div>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span style="background:#FFFCF6; border:2px solid var(--border-ink); border-radius:8px; padding:3px 10px; font-size:0.86rem;">
+                門鎖密碼：<strong>mcr54321</strong>
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK" target="_blank" rel="noopener" class="mini-btn">Google Maps 導航 ↗</a>
+            </div>
+          </div>
+
+          <div class="stay-box">
+            <strong>最近地鐵與生活採買</strong>
+            <div style="color:var(--text-muted); margin-top:4px;">
+              • <strong>Green Park 站</strong>：步行 6 分鐘（有電梯，Piccadilly / Jubilee / Victoria 三線交會）<br>
+              • <strong>超近超市</strong>：Little Waitrose（步行 2 分鐘）、Tesco Express（步行 3 分鐘，開到 23:00）<br>
+              • <strong>周邊美食</strong>：Shepherd Market 餐飲聚落（步行 2 分鐘）、Mercato Mayfair 教堂美食廣場（步行 12 分鐘）
+            </div>
+          </div>
+
+          <div class="stay-box warn">
+            <strong>房東重要規範提醒</strong>
+            <div style="margin-top:4px;">
+              1. <strong>嚴禁網購寄包裹/信件</strong>至公寓（Uber Eats / Deliveroo 外送餐點可以）。<br>
+              2. <strong>不提供英規轉接頭</strong>，全團務必自備 UK Type G 三孔轉接頭。<br>
+              3. 入住 15 人床位（另 5 人自理住宿）；退房垃圾打包放至樓梯頂端逃生出口門外。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Info Card Modal -->
+  <div class="modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="info-modal">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="關閉資訊卡">✕</button>
+      <div id="modalTags" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;"></div>
+      <h3 id="modalTitle" style="margin:0 0 6px 0; font-size:1.22rem; line-height:1.35; color:var(--navy-spot);"></h3>
+      <div id="modalDateTime" style="font-size:0.86rem; color:var(--text-muted);"></div>
+
+      <div class="modal-row">
+        <strong>交通方式參考（含車程與車資）：</strong>
+        <div id="modalTransit" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="modal-row">
+        <strong>行程與預約備註：</strong>
+        <div id="modalNotes" style="margin-top:4px;"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a id="modalGmapLink" href="#" target="_blank" rel="noopener" class="gmap-cta" style="flex:1 1 180px;">
+          開啟 Google Maps 導航 ↗
+        </a>
+        <a id="modalWebLink" href="#" target="_blank" rel="noopener" class="gmap-cta" style="flex:1 1 100px; background:var(--bg-oatmeal); color:var(--border-ink);">
+          官網 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HOME_BASE = {
+      id: "home-base",
+      name: "Royal House 皇家梅菲爾公寓（住宿基地）",
+      shortName: "Royal House 住宿",
+      mx: 242,
+      my: 256,
+      address: "44 Hertford St, London W1J 7DP, UK",
+      gmap: "https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK"
+    };
+
+    const itineraryDays = [
+      {
+        day: "Day 1",
+        date: "2027/02/02 (二)",
+        shortDate: "02/02 (二)",
+        title: "抵達倫敦 ＆ 梅菲爾公寓入住",
+        items: [
+          {
+            id: "d1-1", time: "06:55–17:20", category: "交通", subType: "航班", mode: "flight", modeLabel: "航班 國泰航空",
+            title: "高雄小港 (KHH) → 香港轉機 → 倫敦希斯洛 (LHR T3)",
+            transit: "國泰 CX449 (06:55-08:35) 轉機 2h05m → CX239 (10:40-17:20)｜耗時約 18 小時 25 分｜已開票",
+            notes: "起飛前 48 小時 (1/31 06:55) 開放線上免費選位；全團（含長輩與兒童）須備妥英國 UK ETA。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=London+Heathrow+Airport+Terminal+3",
+            web: "https://www.cathaypacific.com/"
+          },
+          {
+            id: "d1-2", time: "17:20–19:15", category: "交通", subType: "交通", mode: "tube", modeLabel: "地鐵直達 / 包車",
+            title: "希斯洛機場 T3 → Royal House 住宿",
+            transit: "Piccadilly Line 直達 Green Park 站（車程約 55 分，£5.80/成人，7–9歲兒童免費），出站步行 6 分鐘；或預約 2 台 8 人座機場包車",
+            notes: "Green Park 站有電梯至地面層；若大件行李多建議 15–20 人合訂機場包車直達門口。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Heathrow+Terminal+3&destination=44+Hertford+St,+London+W1J+7DP,+UK&travelmode=transit",
+            web: "https://tfl.gov.uk/tube-dlr-overground/status/"
+          },
+          {
+            id: "d1-3", time: "19:15–20:30", category: "交通", subType: "住宿", mode: "walk", modeLabel: "點交入住",
+            title: "皇家梅菲爾公寓點交入住 ＋ 超市採買",
+            transit: "步行 2–3 分鐘至 Little Waitrose (Shepherd Market) 或 Tesco Express (Curzon St)｜車資 £0.00",
+            notes: "門鎖密碼 mcr54321；現場工作人員點交確認屋況，順道採買隔日早餐、飲用水與衛生紙。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK",
+            web: "https://www.trip.com/w/oOL3bJAJJX2"
+          },
+          {
+            id: "d1-4", time: "20:30–22:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 2 分",
+            title: "晚餐：Shepherd Market 餐飲聚落 或 Uber Eats 外送",
+            transit: "從公寓步行 2 分鐘即達 Shepherd Market（推薦 Ye Grapes 英式酒吧或 Sofra 土耳其料理）｜車資 £0.00",
+            notes: "公寓可用 Uber Eats / Deliveroo 點外送餐點，但嚴禁網購寄送一般包裹。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Shepherd+Market,+Mayfair,+London",
+            web: "https://www.shepherdmarket.co.uk/"
+          }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "2027/02/03 (三)",
+        shortDate: "02/03 (三)",
+        title: "皇室巡禮、大笨鐘 ＆ 倫敦眼",
+        items: [
+          {
+            id: "d2-1", time: "09:00–10:15", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–18 分",
+            title: "白金漢宮 (Buckingham Palace)",
+            shortName: "白金漢宮",
+            transit: "從 44 Hertford St 穿過綠園 (Green Park) 沿 Constitution Hill 步行前往｜車資 £0.00",
+            notes: "冬季不開放國事廳內部；可在維多利亞女王紀念碑前拍照，週三通常有衛兵交接（約 10:45–11:00）。",
+            mx: 274, my: 304, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Buckingham+Palace,+London&travelmode=walking",
+            web: "https://www.rct.uk/visit/buckingham-palace"
+          },
+          {
+            id: "d2-2", time: "10:15–11:10", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18–20 分",
+            title: "西敏主教座堂 (Westminster Cathedral)",
+            shortName: "西敏主教座堂",
+            transit: "從白金漢宮沿 Buckingham Gate 轉 Victoria Street 步行前往｜車資 £0.00",
+            notes: "英國最大天主教座堂，紅白磚紋拜占庭建築極具特色，免費入場參觀。",
+            mx: 294, my: 356, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Buckingham+Palace&destination=Westminster+Cathedral,+London&travelmode=walking",
+            web: "https://westminstercathedral.org.uk/"
+          },
+          {
+            id: "d2-3", time: "11:10–12:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18–20 分",
+            title: "西敏瑪格麗特教堂 ＆ 西敏寺外觀 (Westminster Abbey)",
+            shortName: "西敏寺",
+            transit: "沿 Victoria Street 往國會廣場 (Parliament Square) 步行｜車資 £0.00",
+            notes: "瑪格麗特教堂免費開放；西敏寺外觀拍照免費（若入內參觀成人 £30–32，適用 2FOR1）。",
+            mx: 344, my: 332, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Westminster+Cathedral&destination=St+Margaret's+Church,+Westminster&travelmode=walking",
+            web: "https://www.westminster-abbey.org/"
+          },
+          {
+            id: "d2-4", time: "12:00–12:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5–8 分",
+            title: "維多利亞塔花園 (Victoria Tower Gardens)",
+            shortName: "維多利亞塔花園",
+            transit: "沿國會大廈南側河岸步道步行｜車資 £0.00",
+            notes: "免費公園，參觀解放黑奴紀念雕像，泰晤士河畔拍攝國會大廈與蘭貝斯橋絕佳角度。",
+            mx: 346, my: 358, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Westminster+Abbey&destination=Victoria+Tower+Gardens,+London&travelmode=walking",
+            web: "https://www.royalparks.org.uk/visit/parks/victoria-tower-gardens"
+          },
+          {
+            id: "d2-5", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 / 短程地鐵",
+            title: "午餐：ma Eum 韓式料理（或西敏/蘇活區餐廳）",
+            transit: "步行或短程地鐵前往餐廳｜用餐約 1.5 小時",
+            notes: "20 人用餐務必事先確認分桌與訂位時間，以免耽誤 15:00 倫敦眼場次。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=ma+Eum+London",
+            web: "https://www.google.com/maps/search/?api=1&query=ma+Eum+London"
+          },
+          {
+            id: "d2-6", time: "14:00–14:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–20 分",
+            title: "大笨鐘 (Big Ben) 外觀 → 橫跨西敏橋至倫敦眼",
+            shortName: "大笨鐘",
+            transit: "沿泰晤士河岸經大笨鐘，橫越 Westminster Bridge 至南岸｜車資 £0.00",
+            notes: "西敏橋上為大笨鐘經典合照點；請於 14:45 前抵達倫敦眼報到排隊。",
+            mx: 364, my: 320, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Big+Ben,+London&destination=London+Eye,+London&travelmode=walking",
+            web: "https://www.parliament.uk/bigben"
+          },
+          {
+            id: "d2-7", time: "15:00–15:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "已預約 15:00",
+            title: "倫敦眼 (London Eye) 摩天輪體驗",
+            shortName: "倫敦眼",
+            transit: "已預約 15:00 場次，搭乘一圈約 30 分鐘｜門票已購（約 NT$1,100/人）",
+            notes: "各家庭自行於 Trip.com/Klook (£27) 或官網 (£29) 購票，請確認場次皆為 15:00。",
+            mx: 404, my: 325, region: "london",
+            gmap: "https://www.google.com/maps/search/?api=1&query=London+Eye,+Riverside+Building,+County+Hall,+London",
+            web: "https://www.londoneye.com/tickets-and-prices/"
+          },
+          {
+            id: "d2-8", time: "16:00–18:30", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵轉乘 20 分",
+            title: "泗和行 (SeeWoo) 中式超市採購 ＆ 中國城",
+            transit: "Waterloo 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Leicester Square 站（£3.10），步行 5 分",
+            notes: "採購亞洲調味料、泡麵、火鍋料、青菜水果回公寓烹煮晚餐；回程搭 Piccadilly Line 直達 Green Park (£3.10)。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=London+Eye&destination=SeeWoo+Chinatown,+Lisle+St,+London&travelmode=transit",
+            web: "https://www.chinatown.co.uk/"
+          }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "2027/02/04 (四)",
+        shortDate: "02/04 (四)",
+        title: "牛津大學城 ＆ 布倫海姆宮一日遊",
+        items: [
+          {
+            id: "d3-1", time: "06:35–08:16", category: "交通", subType: "交通", mode: "train", modeLabel: "地鐵 + 國鐵 GWR",
+            title: "住宿 → Paddington 車站 → 國鐵直達牛津車站",
+            transit: "Green Park 搭地鐵轉 Bakerloo Line 至 Paddington (£3.10，約 25 分) → 07:20 GWR 國鐵直達牛津 (56 分，已購票)",
+            notes: "請務必 07:05 前抵達 Paddington 車站大廳看板確認 GWR 月台號碼，走國鐵閘門刷車票 QR Code。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=London+Paddington+Station&destination=Oxford+Railway+Station&travelmode=transit",
+            web: "https://www.gwr.com/"
+          },
+          {
+            id: "d3-2", time: "08:16–11:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15–20 分",
+            title: "牛津大學市中心 ＆ 各學院建築群",
+            shortName: "牛津大學",
+            transit: "牛津車站出站沿 Hythe Bridge St / George St 步行 15–20 分鐘至市中心｜車資 £0.00",
+            notes: "可參觀嘆息橋、博德利圖書館中庭；若欲進入基督堂學院 (Christ Church) 需另購門票。",
+            mx: 158, my: 112, region: "oxford",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Oxford+Railway+Station&destination=University+of+Oxford&travelmode=walking",
+            web: "https://www.ox.ac.uk/visitors"
+          },
+          {
+            id: "d3-3", time: "11:00–11:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            title: "Radcliffe Camera (拉德克利夫圖書館)",
+            shortName: "Radcliffe Camera",
+            transit: "牛津市中心步行 5 分鐘至 Radcliffe Square｜車資 £0.00",
+            notes: "牛津最經典圓頂地標，廣場周邊拍照極美（外觀免費拍照）。",
+            mx: 188, my: 98, region: "oxford",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Radcliffe+Camera,+Oxford",
+            web: "https://visit.bodleian.ox.ac.uk/"
+          },
+          {
+            id: "d3-4", time: "11:30–16:00", category: "景點", subType: "景點", mode: "bus", modeLabel: "公車 S3/S7 35 分",
+            title: "布倫海姆宮 (Blenheim Palace / 邱吉爾莊園)",
+            shortName: "布倫海姆宮",
+            transit: "牛津 Magdalen St 搭 Stagecoach S3/S7 公車至 Woodstock（約 35 分，來回 £6）｜門票成人 £41 / 小孩 £24",
+            notes: "購買「Palace, Park & Gardens Pass」（可免費轉年票），參觀宮殿國事廳、邱吉爾誕生地與花園。",
+            mx: 72, my: 66, region: "oxford",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Blenheim+Palace,+Woodstock",
+            web: "https://www.blenheimpalace.com/tickets/"
+          },
+          {
+            id: "d3-5", time: "16:15–21:00", category: "自由行", subType: "自由行", mode: "train", modeLabel: "公車 + 回程火車",
+            title: "返回牛津市中心晚餐 → 19:30 火車返抵倫敦住宿",
+            transit: "搭 S3/S7 公車回牛津晚餐 → 19:30 GWR 火車回 Paddington (1h) → 地鐵回 Green Park (£3.10)",
+            notes: "19:00 前務必步行至牛津車站，避免錯過 19:30 回程火車。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Blenheim+Palace&destination=Oxford+Railway+Station&travelmode=transit",
+            web: "https://www.gwr.com/"
+          }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "2027/02/05 (五)",
+        shortDate: "02/05 (五)",
+        title: "聖保羅大教堂、塔橋、波羅市場 ＆ 大英博物館",
+        items: [
+          {
+            id: "d4-1", time: "08:45–11:15", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵轉乘 22 分",
+            title: "聖保羅大教堂 (St Paul's Cathedral)",
+            shortName: "聖保羅大教堂",
+            transit: "Green Park 搭 Piccadilly Line 至 Holborn 轉 Central Line 至 St Paul's 站（£3.10）｜團體票 ~£21/人",
+            notes: "已預約 09:30 團體票，請於 09:15 前在團體入口集合，全團 20 人需到齊一同檢票。",
+            mx: 505, my: 222, region: "london",
+            gmap: "https://www.google.com/maps/search/?api=1&query=St+Paul's+Cathedral,+London",
+            web: "https://www.stpauls.co.uk/group-visits"
+          },
+          {
+            id: "d4-2", time: "11:15–12:15", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 30–35 分",
+            title: "千禧橋 (Millennium Bridge) → 倫敦塔橋 (Tower Bridge)",
+            shortName: "倫敦塔橋",
+            transit: "往南步行 5 分經千禧橋，再沿金融城向東步行 25–30 分至塔橋（或搭 District Line 至 Tower Hill）",
+            notes: "純走過塔橋免費；若登高層透明玻璃步道與維多利亞引擎室成人約 £15（適用 2FOR1）。",
+            mx: 626, my: 282, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=St+Paul's+Cathedral&destination=Tower+Bridge,+London&travelmode=walking",
+            web: "https://www.towerbridge.org.uk/"
+          },
+          {
+            id: "d4-3", time: "12:15–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 20 分",
+            title: "午餐：波羅市場 (Borough Market)",
+            transit: "跨過倫敦塔橋至南岸，沿河畔步道向西步行約 20 分鐘｜車資 £0.00",
+            notes: "週五全市場攤位營業！必吃西班牙海鮮飯、油封鴨三明治、生蠔、Monmouth 咖啡。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Tower+Bridge&destination=Borough+Market,+London&travelmode=walking",
+            web: "https://boroughmarket.org.uk/"
+          },
+          {
+            id: "d4-4", time: "14:00–17:00", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵轉乘 30 分",
+            title: "波羅市場 → 大英博物館 (British Museum)",
+            shortName: "大英博物館",
+            transit: "步行 4 分至 London Bridge 站搭 Jubilee Line 至 Green Park 轉 Piccadilly Line 至 Holborn 站（£3.10），步行 10 分",
+            notes: "常設展免費，憑預約 QR Code 走專屬通道進場；參觀羅塞塔石碑、埃及木乃伊與大中庭（週五開放至 20:30）。",
+            mx: 386, my: 184, region: "london",
+            gmap: "https://www.google.com/maps/search/?api=1&query=The+British+Museum,+Great+Russell+St,+London",
+            web: "https://www.britishmuseum.org/visit"
+          },
+          {
+            id: "d4-5", time: "18:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵直達回住宿",
+            title: "晚餐：全團「團圓飯」聚餐",
+            transit: "Holborn 站搭 Piccadilly Line 直達 Green Park 站（£3.10）回公寓自煮圍爐火鍋／或市中心中餐廳包廂",
+            notes: "隔天 2/6 為南肯辛頓博物館日，建議 21:30 前結束餐敘休息。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP",
+            web: "https://www.google.com/maps/search/?api=1&query=Chinese+restaurant+near+Mayfair+London"
+          }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "2027/02/06 (六)",
+        shortDate: "02/06 (六)",
+        title: "南肯辛頓雙博物館日（自然史 ＆ V&A）",
+        items: [
+          {
+            id: "d5-1", time: "09:00–11:30", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵直達 20 分",
+            title: "自然史博物館 (Natural History Museum)",
+            shortName: "自然史博物館",
+            transit: "Green Park 站搭 Piccadilly Line 直達 South Kensington 站（£2.90），經地下連通道步行 5 分鐘",
+            notes: "務必於 2027/01/06（提前 31 天）至官網預約免費入場時段！必看大廳藍鯨骨架與恐龍展區。",
+            mx: 145, my: 318, region: "london",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Natural+History+Museum,+Cromwell+Rd,+London",
+            web: "https://www.nhm.ac.uk/visit.html"
+          },
+          {
+            id: "d5-2", time: "15:15–17:20", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            title: "V&A 博物館 (Victoria & Albert Museum) → 返回住宿",
+            shortName: "V&A 博物館",
+            transit: "沿 Exhibition Road 步行 5 分鐘即達隔壁館舍（免費免預約）；回程 South Kensington 搭 Piccadilly Line 直達 Green Park（£2.90）",
+            notes: "全球最大裝飾藝術與設計博物館，中庭咖啡廳極美；回程僅 3 站（7 分鐘）即達 Green Park。",
+            mx: 175, my: 312, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Natural+History+Museum,+London&destination=Victoria+and+Albert+Museum,+London&travelmode=walking",
+            web: "https://www.vam.ac.uk/visit"
+          }
+        ]
+      },
+      {
+        day: "Day 6",
+        date: "2027/02/07 (日)",
+        shortDate: "02/07 (日)",
+        title: "皇室回娘家、埃及方尖碑 ＆ 柯芬園自由行",
+        items: [
+          {
+            id: "d6-1", time: "09:30–10:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 15 分",
+            title: "白金漢宮 (Buckingham Palace) 回娘家",
+            shortName: "白金漢宮",
+            transit: "從住宿穿過綠園步行 15 分鐘抵達白金漢宮｜車資 £0.00",
+            notes: "補拍白金漢宮美照；週日衛兵交接視當月官方排程。",
+            mx: 274, my: 304, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Buckingham+Palace,+London&travelmode=walking",
+            web: "https://www.rct.uk/visit/buckingham-palace"
+          },
+          {
+            id: "d6-2", time: "10:30–11:30", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18 分",
+            title: "西敏主教座堂 (Westminster Cathedral) 回娘家",
+            shortName: "西敏主教座堂",
+            transit: "沿 Buckingham Gate 步行約 18 分鐘｜車資 £0.00",
+            notes: "免費入場；週日早上可能舉行彌撒，入內請保持安靜。",
+            mx: 294, my: 356, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=Buckingham+Palace&destination=Westminster+Cathedral,+London&travelmode=walking",
+            web: "https://westminstercathedral.org.uk/"
+          },
+          {
+            id: "d6-3", time: "11:30–12:30", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵 15 分",
+            title: "克麗奧佩脫拉方尖碑 (Cleopatra's Needle)",
+            shortName: "埃及方尖碑",
+            transit: "Victoria 站搭 District/Circle Line 至 Embankment 站（£3.00），出站步行 3 分至泰晤士河畔",
+            notes: "西元前 1450 年古埃及方尖碑，兩側有青銅獅身人面像守護，免費戶外古蹟。",
+            mx: 408, my: 274, region: "london",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Cleopatra's+Needle,+Victoria+Embankment,+London",
+            web: "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Cleopatras-Needle/"
+          },
+          {
+            id: "d6-4", time: "12:30–21:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 8 分",
+            title: "午後自由行：柯芬園 (Covent Garden) ＋ 周邊散步",
+            transit: "從方尖碑往北步行 8 分鐘即達柯芬園市集；回程搭 Piccadilly Line 回 Green Park（£3.00）",
+            notes: "柯芬園週日市集熱鬧非凡，有街頭藝人表演與各式餐廳，可依體力彈性安排。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Covent+Garden,+London",
+            web: "https://www.coventgarden.london/"
+          }
+        ]
+      },
+      {
+        day: "Day 7",
+        date: "2027/02/08 (一)",
+        shortDate: "02/08 (一)",
+        title: "國家美術館、蘇活冠軍披薩 ＆ 肯頓市集",
+        items: [
+          {
+            id: "d7-1", time: "09:35–12:00", category: "景點", subType: "景點", mode: "tube", modeLabel: "地鐵直達 20 分",
+            title: "國家美術館 (The National Gallery)",
+            shortName: "國家美術館",
+            transit: "Green Park 站搭 Piccadilly Line 至 Leicester Square 站（£2.90），步行 5 分至特拉法加廣場",
+            notes: "10:00 開館人潮最少；常設展免費，建議提前官網預約免費入場時段，欣賞梵谷《向日葵》與莫內《睡蓮》。",
+            mx: 368, my: 262, region: "london",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=The+National+Gallery,+London&travelmode=transit",
+            web: "https://www.nationalgallery.org.uk/"
+          },
+          {
+            id: "d7-2", time: "12:00–12:30", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 4 分",
+            title: "萊斯特廣場 (Leicester Square) ＆ 中國城",
+            transit: "從美術館向北步行 4 分鐘順遊電影雕像公園、M&M's 與樂高旗艦店，穿越中國城前往蘇活區｜車資 £0.00",
+            notes: "往披薩店的必經之路，完全不繞路，M&M's 與樂高旗艦店就在廣場旁。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Leicester+Square,+London",
+            web: "https://www.london.gov.uk/"
+          },
+          {
+            id: "d7-3", time: "12:30–14:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 6 分",
+            title: "午餐：Napoli on the Road • Soho",
+            transit: "從中國城步行約 6 分鐘抵達蘇活區 140 Wardour St｜用餐約 1.5 小時",
+            notes: "12:00 營業，曾獲歐洲最佳披薩殊榮，強烈建議提早 2–4 週上官網訂位。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Napoli+on+the+Road+Soho+140+Wardour+St+London",
+            web: "https://www.napoliontheroad.co.uk/"
+          },
+          {
+            id: "d7-4", time: "14:00–15:30", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 5 分",
+            title: "蘇活區漫步：卡納比街 ＆ Liberty 百年百貨",
+            transit: "從餐廳向西步行 5 分鐘逛英倫潮流街區 Carnaby Street 與都鐸式木造古蹟百貨 Liberty｜車資 £0.00",
+            notes: "逛完後沿牛津街向東步行 7 分鐘即達 Tottenham Court Road 地鐵站。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Liberty+London,+Regent+St,+London",
+            web: "https://www.libertylondon.com/"
+          },
+          {
+            id: "d7-5", time: "15:30–19:45", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "黑線直達 9 分",
+            title: "肯頓市集 (Camden Market) 探索 ＆ 美食廣場晚餐",
+            transit: "Tottenham Court Rd 搭 Northern Line (Charing Cross 支線) 直達 Camden Town 站（£2.90，約 9 分鐘）；回程轉 Piccadilly Line 回 Green Park（£2.90）",
+            notes: "逛馬廄市集、龐克立體招牌與運河水閘；市集店鋪約 18:00–19:00 打烊，晚餐可在 Hawley Wharf 美食廣場享用。本日地鐵三趟共 £8.70。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Camden+Market,+London",
+            web: "https://www.camdenmarket.com/"
+          }
+        ]
+      },
+      {
+        day: "Day 8",
+        date: "2027/02/09 (二)",
+        shortDate: "02/09 (二)",
+        title: "約克古城一日遊（大教堂・斜角巷・城牆）",
+        items: [
+          {
+            id: "d8-1", time: "06:45–09:16", category: "交通", subType: "交通", mode: "train", modeLabel: "地鐵 + 國鐵 LNER",
+            title: "住宿 → King's Cross 車站 → 國鐵直達約克車站",
+            transit: "Green Park 搭 Victoria Line 直達 King's Cross（9 分，£3.10）→ 07:30 LNER 國鐵直達約克（1h46m，已購票）",
+            notes: "請於 07:10 前抵達 King's Cross 大廳看 LNER 月台看板（還可順道拍哈利波特 9¾ 月台）。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=London+King's+Cross+Station&destination=York+Railway+Station&travelmode=transit",
+            web: "https://www.lner.co.uk/"
+          },
+          {
+            id: "d8-2", time: "09:16–11:45", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 18 分",
+            title: "約克大教堂 (York Minster) ＋ 中央塔樓登塔",
+            shortName: "約克大教堂",
+            transit: "出約克車站跨過烏茲河步行 15–20 分鐘至大教堂｜門票 £20 ＋ 登塔 £6（預約 10:15 場次）",
+            notes: "一般門票團體自主參觀已洽詢可現場付費；中央塔樓限 8 歲以上（需爬 275 階），2027 年 1 月開放預售。",
+            mx: 696, my: 72, region: "york",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=York+Railway+Station&destination=York+Minster&travelmode=walking",
+            web: "https://yorkminster.org/visit/"
+          },
+          {
+            id: "d8-3", time: "11:45–13:00", category: "景點", subType: "景點", mode: "walk", modeLabel: "步行 5 分",
+            title: "肉舖街 (The Shambles) 逛街 ＆ 午餐",
+            shortName: "約克肉舖街",
+            transit: "從大教堂往南步行約 5 分鐘即達中世紀木造老街｜車資 £0.00",
+            notes: "哈利波特「斜角巷」原型！旁邊有 Shambles Market 美食市集與經典英式下午茶店。",
+            mx: 716, my: 108, region: "york",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=York+Minster&destination=Shambles,+York&travelmode=walking",
+            web: "https://www.visityork.org/business-directory/the-shambles"
+          },
+          {
+            id: "d8-4", time: "13:00–15:15", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 8 分",
+            title: "克利福德塔 (Clifford's Tower)",
+            transit: "從肉舖街往南步行約 8 分鐘至丘陵城堡遺址｜提前 1 天網購優惠 £9.26（現場 £10.90）",
+            notes: "登上塔頂可 360 度俯瞰約克古城紅屋頂全景；同區亦可選逛 JORVIK 維京中心（2 月維京節）。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Clifford's+Tower,+York",
+            web: "https://www.english-heritage.org.uk/visit/places/cliffords-tower-york/"
+          },
+          {
+            id: "d8-5", time: "15:15–16:00", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "步行 5 分",
+            title: "約克古城牆 (York City Walls) 漫步",
+            transit: "步行 5 分鐘登上城牆步道｜免費古蹟步道",
+            notes: "英格蘭保存最完好的中世紀城牆（冬季若遇結冰或大風雨，部分路段可能暫停開放）。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=York+City+Walls",
+            web: "https://www.visityork.org/things-to-do/york-city-walls"
+          },
+          {
+            id: "d8-6", time: "16:00–21:35", category: "自由行", subType: "自由行", mode: "train", modeLabel: "步行 + 回程火車",
+            title: "國家鐵路博物館 ＆ 晚餐 → 19:17 火車返抵倫敦",
+            transit: "步行 18 分至車站後方鐵路博物館（免費，17:00 閉館）→ 19:17 LNER 火車回 King's Cross → 地鐵回住宿 (£3.10)",
+            notes: "展示世界最快蒸汽火車 Mallard 號與皇室專列，鐵道迷與小朋友最愛；請留意 17:00 閉館時間。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=National+Railway+Museum,+York",
+            web: "https://www.railwaymuseum.org.uk/"
+          }
+        ]
+      },
+      {
+        day: "Day 9",
+        date: "2027/02/10 (三)",
+        shortDate: "02/10 (三)",
+        title: "全日自由行（格林威治遊船 / 溫莎 / 攝政街購物）",
+        items: [
+          {
+            id: "d9-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵上限 £8.90",
+            title: "倫敦全日自由行（分組彈性探索）",
+            transit: "Green Park 站出發（感應刷卡每日上限 £8.90 封頂；若去溫莎城堡需另購火車票）",
+            notes: "推薦選項：① 格林威治天文台＋泰晤士河遊船（適用 2FOR1）；② 溫莎城堡／漢普頓宮；③ 步行逛伯靈頓拱廊街＋Fortnum & Mason＋攝政街！今晚 22:05 記得辦理 2/12 回程班機 48 小時前選位！",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Royal+Observatory+Greenwich",
+            web: "https://www.rmg.co.uk/royal-observatory"
+          }
+        ]
+      },
+      {
+        day: "Day 10",
+        date: "2027/02/11 (四)",
+        shortDate: "02/11 (四)",
+        title: "全日自由行（諾丁丘波多貝羅市集 ＆ 哈洛德百貨）",
+        items: [
+          {
+            id: "d10-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube", modeLabel: "地鐵約 15 分",
+            title: "倫敦全日自由行（波多貝羅市集 ＋ 哈洛德百貨採買）",
+            transit: "Green Park 搭 Jubilee Line 至 Bond Street 轉 Central Line 至 Notting Hill Gate 站；回程從 Knightsbridge 搭 Piccadilly Line 2 站回 Green Park（£8.90 封頂）",
+            notes: "最後完整採買日！可逛諾丁丘彩色屋、波多貝羅古董市集、海德公園與哈洛德百貨（Harrods），順道採買皇室茶葉伴手禮。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Portobello+Road+Market,+London",
+            web: "https://www.harrods.com/"
+          }
+        ]
+      },
+      {
+        day: "Day 11–12",
+        date: "2027/02/12 (五) – 02/13 (六)",
+        shortDate: "02/12–13",
+        title: "退房補貨 ＆ 搭機平安返抵高雄",
+        items: [
+          {
+            id: "d11-1", time: "09:00–17:15", category: "自由行", subType: "自由行", mode: "walk", modeLabel: "梅菲爾步行逛街",
+            title: "Royal House 退房檢查 ＋ 龐德街 / 皮卡迪利最後補貨",
+            transit: "住宿周邊步行逛街（Fortnum & Mason、Selfridges、龐德街精品區）｜車資 £0.00",
+            notes: "垃圾打包放至樓梯頂端逃生出口門外；確認行李暫存地點，17:00 前務必返回 44 Hertford St 領取全部大件行李。",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Fortnum+%26+Mason,+Piccadilly,+London",
+            web: "https://www.fortnumandmason.com/"
+          },
+          {
+            id: "d11-2", time: "17:30–18:50", category: "交通", subType: "交通", mode: "tube", modeLabel: "地鐵直達 50 分",
+            title: "44 Hertford St 住宿 → 倫敦希斯洛機場 (LHR T3)",
+            transit: "步行 6 分至 Green Park 站 → Piccadilly Line 直達 Heathrow T2 & 3（£5.80，約 50 分鐘）；或預約機場包車",
+            notes: "22:05 起飛建議 19:00 前抵達 T3 辦理退稅與托運；週五傍晚路面易塞車，搭地鐵最準時。",
+            gmap: "https://www.google.com/maps/dir/?api=1&origin=44+Hertford+St,+London+W1J+7DP&destination=Heathrow+Terminal+3&travelmode=transit",
+            web: "https://www.heathrow.com/"
+          },
+          {
+            id: "d11-3", time: "22:05–23:15(+1)", category: "交通", subType: "航班", mode: "flight", modeLabel: "國泰回程返台",
+            title: "倫敦希斯洛 (LHR T3) → 香港轉機 → 高雄小港 (KHH T1)",
+            transit: "02/12 CX254 (22:05-18:45+1) 香港轉機 3h → 02/13 CX448 (21:45-23:15) 返抵高雄小港機場",
+            notes: "退稅與伴手禮液體超過 100ml 務必放入托運行李；平安返抵國門！",
+            gmap: "https://www.google.com/maps/search/?api=1&query=Kaohsiung+International+Airport",
+            web: "https://www.cathaypacific.com/"
+          }
+        ]
+      }
+    ];
+
+    const stripBrackets = (str = "") => String(str).replace(/[\[\]［］]/g, "").trim();
+
+    const departTarget = new Date("2027-02-02T06:55:00+08:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, departTarget - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const motionBtn = document.getElementById("motionBtn");
+    let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function syncMotionUI() {
+      document.body.classList.toggle("reduce-motion", reducedMotion);
+      motionBtn.classList.toggle("is-reduced", reducedMotion);
+      motionBtn.textContent = reducedMotion ? "動態：已減少" : "動態：開啟";
+    }
+    syncMotionUI();
+    motionBtn.addEventListener("click", () => {
+      reducedMotion = !reducedMotion;
+      syncMotionUI();
+    });
+
+    let selectedDayIdx = 0;
+    let selectedCat = "all";
+
+    const dayTabsEl = document.getElementById("dayTabs");
+    const timelineEl = document.getElementById("timelineContainer");
+    const summaryEl = document.getElementById("daySummaryText");
+
+    const BUS_SVG = `
+      <svg viewBox="0 0 58 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="bus-bob">
+          <rect x="2" y="3" width="54" height="34" rx="6" fill="#C8302F" stroke="#3E3A39" stroke-width="2.2"/>
+          <rect x="3.1" y="19.6" width="51.8" height="3.4" fill="#F4E3C1" stroke="#3E3A39" stroke-width="1"/>
+          <rect x="6" y="7" width="9" height="9.5" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="17.5" y="7" width="9" height="9.5" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="29" y="7" width="9" height="9.5" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="40.5" y="7" width="12" height="9.5" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="6" y="25" width="9" height="8" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="17.5" y="25" width="9" height="8" rx="1.8" fill="#EBF1F6" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="29" y="25" width="7" height="12" rx="1.5" fill="#F4E3C1" stroke="#3E3A39" stroke-width="1.4"/>
+          <rect x="40.5" y="25" width="12" height="8" rx="1.8" fill="#FFE9A8" stroke="#3E3A39" stroke-width="1.4"/>
+          <circle cx="54.2" cy="33" r="1.6" fill="#FFD66B" stroke="#3E3A39" stroke-width="0.8"/>
+          <g class="bus-wheel"><circle cx="14" cy="38" r="5.4" fill="#3E3A39"/><circle cx="14" cy="38" r="2.4" fill="#D9D5CC"/><circle cx="17.2" cy="38" r="0.9" fill="#F8F7F4"/></g>
+          <g class="bus-wheel"><circle cx="44" cy="38" r="5.4" fill="#3E3A39"/><circle cx="44" cy="38" r="2.4" fill="#D9D5CC"/><circle cx="47.2" cy="38" r="0.9" fill="#F8F7F4"/></g>
+        </g>
+      </svg>`;
+
+    let busEl = null, laneEl = null, rowEl = null, busBuilt = false;
+    let busDriveTimer = null, busCruiseTimer = null, lastBusLeft = null;
+
+    function buildDayTabs() {
+      dayTabsEl.innerHTML = "";
+      const track = document.createElement("div");
+      track.className = "day-track";
+
+      laneEl = document.createElement("div");
+      laneEl.className = "bus-lane";
+      laneEl.setAttribute("aria-hidden", "true");
+      laneEl.innerHTML = `<div class="bus-road"></div>`;
+      busEl = document.createElement("div");
+      busEl.className = "bus no-anim";
+      busEl.innerHTML = `<div class="bus-body">${BUS_SVG}</div>`;
+      laneEl.appendChild(busEl);
+
+      rowEl = document.createElement("div");
+      rowEl.style.cssText = "display:flex; gap:8px; padding:4px 2px 10px 2px;";
+      rowEl.id = "dayTabsRow";
+
+      itineraryDays.forEach((d, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-tab";
+        btn.dataset.idx = String(idx);
+        btn.setAttribute("role", "tab");
+        btn.innerHTML = `<span class="dt-day">${d.day}</span><span class="dt-date">${d.shortDate}</span>`;
+        btn.addEventListener("click", () => selectDay(idx));
+        rowEl.appendChild(btn);
+      });
+
+      track.appendChild(laneEl);
+      track.appendChild(rowEl);
+      dayTabsEl.appendChild(track);
+
+      let swipeX = null;
+      laneEl.addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+      const endSwipe = (e) => {
+        if (swipeX === null) return;
+        const dx = e.clientX - swipeX;
+        swipeX = null;
+        if (Math.abs(dx) > 36) selectDay(selectedDayIdx + (dx < 0 ? 1 : -1));
+      };
+      laneEl.addEventListener("pointerup", endSwipe);
+      laneEl.addEventListener("pointercancel", () => { swipeX = null; });
+
+      dayTabsEl.addEventListener("scroll", () => {
+        if (!busEl || busEl.classList.contains("driving")) return;
+        busEl.classList.add("cruising");
+        clearTimeout(busCruiseTimer);
+        busCruiseTimer = setTimeout(() => busEl.classList.remove("cruising"), 180);
+      }, { passive: true });
+
+      window.addEventListener("resize", () => positionBus(false));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => positionBus(false));
+      }
+      busBuilt = true;
+    }
+
+    function positionBus(animate = true, scrollTab = false) {
+      if (!busBuilt) return;
+      const tab = rowEl.children[selectedDayIdx];
+      if (!tab) return;
+      const target = tab.offsetLeft + tab.offsetWidth / 2 - busEl.offsetWidth / 2;
+
+      if (!animate || lastBusLeft === null || reducedMotion) {
+        busEl.classList.add("no-anim");
+        busEl.style.left = target + "px";
+        void busEl.offsetWidth;
+        busEl.classList.remove("no-anim");
+      } else {
+        busEl.classList.toggle("face-left", target < lastBusLeft);
+        busEl.classList.add("driving");
+        busEl.style.left = target + "px";
+        clearTimeout(busDriveTimer);
+        busDriveTimer = setTimeout(() => {
+          busEl.classList.remove("driving");
+          busEl.classList.remove("face-left");
+        }, 680);
+      }
+      lastBusLeft = target;
+
+      if (scrollTab) {
+        const left = tab.offsetLeft - (dayTabsEl.clientWidth - tab.offsetWidth) / 2;
+        dayTabsEl.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? "auto" : "smooth" });
+      }
+    }
+
+    function selectDay(idx) {
+      idx = Math.max(0, Math.min(itineraryDays.length - 1, idx));
+      if (idx === selectedDayIdx && busBuilt) { positionBus(true, true); return; }
+      selectedDayIdx = idx;
+      renderDayTabs();
+      renderTimeline(true);
+      if (currentMapFocus === "selected-day") {
+        renderCustomMap();
+      }
+    }
+
+    function renderDayTabs() {
+      const first = !busBuilt;
+      if (first) buildDayTabs();
+      Array.from(rowEl.children).forEach((btn, idx) => {
+        const active = idx === selectedDayIdx;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      positionBus(!first, !first);
+    }
+
+    function getModeClass(mode) {
+      if (mode === "walk") return "tr-walk";
+      if (mode === "tube") return "tr-tube";
+      if (mode === "train") return "tr-train";
+      if (mode === "bus") return "tr-bus";
+      return "tr-flight";
+    }
+
+    function renderTimeline(animate = false) {
+      const dayObj = itineraryDays[selectedDayIdx];
+      summaryEl.textContent = `${dayObj.date} ｜ ${dayObj.title}`;
+      timelineEl.innerHTML = "";
+
+      if (animate && !reducedMotion) {
+        timelineEl.classList.remove("bounce-enter");
+        void timelineEl.offsetWidth;
+        timelineEl.classList.add("bounce-enter");
+      }
+
+      const filtered = dayObj.items.filter(item => {
+        if (selectedCat === "all") return true;
+        return item.category === selectedCat;
+      });
+
+      if (filtered.length === 0) {
+        timelineEl.innerHTML = `<div class="oat-panel" style="text-align:center; color:var(--text-muted);">此日無符合篩選條件的項目，請切換「全部項目」查看完整時間軸。</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isSpot = item.category === "景點";
+        const isFree = item.category === "自由行";
+        const dotClass = isSpot ? "dot-spot" : (isFree ? "dot-free" : "dot-transit");
+        const badgeClass = isSpot ? "type-spot" : (isFree ? "type-free" : "type-transit");
+        const badgeLabel = isSpot ? "景點" : (isFree ? "自由行" : item.subType);
+        const cleanModeLabel = stripBrackets(item.modeLabel);
+
+        const card = document.createElement("article");
+        card.className = "tl-item";
+        card.innerHTML = `
+          <span class="tl-dot ${dotClass}"></span>
+          <div class="tl-top">
+            <span class="time-badge">${item.time}</span>
+            <span class="type-badge ${badgeClass}">${badgeLabel}</span>
+            ${isSpot ? `<span class="must-go-badge">必去</span>` : ""}
+            <span class="transit-pill ${getModeClass(item.mode)}">${cleanModeLabel}</span>
+          </div>
+          <h3 class="tl-title">${item.title}</h3>
+          <p class="tl-desc">${item.transit}</p>
+          <div class="tl-footer">
+            <span style="color:var(--text-muted); flex:1 1 200px;">備註：${item.notes}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${isSpot ? `<button type="button" class="mini-btn locate-btn">地圖定位</button>` : ""}
+              <a href="${item.gmap}" target="_blank" rel="noopener" class="mini-btn" onclick="event.stopPropagation()">導航 ↗</a>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openInfoModal(item, dayObj.date));
+        const locBtn = card.querySelector(".locate-btn");
+        if (locBtn) {
+          locBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            document.getElementById("map-section").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+            setTimeout(() => focusOnCustomMap(item, dayObj.date), 350);
+          });
+        }
+
+        timelineEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#catFilters .cat-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catFilters .cat-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCat = btn.dataset.cat;
+        renderTimeline(true);
+      });
+    });
+
+    const modalBackdrop = document.getElementById("infoModalBackdrop");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openInfoModal(item, dateStr) {
+      const isSpot = item.category === "景點";
+      const isFree = item.category === "自由行";
+      const badgeClass = isSpot ? "type-spot" : (isFree ? "type-free" : "type-transit");
+      const badgeLabel = isSpot ? "【景點】" : (isFree ? "【自由行】" : `【${item.subType}】`);
+      const cleanModeLabel = stripBrackets(item.modeLabel);
+
+      document.getElementById("modalTags").innerHTML = `
+        <span class="type-badge ${badgeClass}">${badgeLabel}</span>
+        ${isSpot ? `<span class="must-go-badge">必去</span>` : ""}
+        <span class="transit-pill ${getModeClass(item.mode)}">${cleanModeLabel}</span>
+      `;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDateTime").textContent = `日期：${dateStr} ｜ 時段：${item.time}`;
+      document.getElementById("modalTransit").textContent = item.transit;
+      document.getElementById("modalNotes").textContent = item.notes;
+      document.getElementById("modalGmapLink").href = item.gmap;
+      document.getElementById("modalWebLink").href = item.web || item.gmap;
+
+      modalBackdrop.classList.add("open");
+    }
+
+    closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    const svgEl = document.getElementById("customVectorMap");
+    const viewportGroup = document.getElementById("mapViewportGroup");
+    const pinsLayer = document.getElementById("mapPinsLayer");
+    const routesLayer = document.getElementById("mapRoutesLayer");
+    const mapSidebar = document.getElementById("mapSidebar");
+
+    let currentMapFocus = "london";
+    let highlightedPinId = null;
+    let panX = 0, panY = 0, zoomScale = 1;
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+
+    function applyMapTransform() {
+      viewportGroup.setAttribute("transform", `translate(${panX}, ${panY}) scale(${zoomScale})`);
+    }
+
+    function setCameraView(tx, ty, scale) {
+      panX = tx;
+      panY = ty;
+      zoomScale = scale;
+      applyMapTransform();
+    }
+
+    const spotPois = [];
+    const seenSpotCoords = new Set();
+    itineraryDays.forEach(d => {
+      d.items.forEach(it => {
+        if (it.category === "景點" && typeof it.mx === "number") {
+          const coordKey = `${it.mx},${it.my}`;
+          const isDupCoord = seenSpotCoords.has(coordKey);
+          seenSpotCoords.add(coordKey);
+          spotPois.push({
+            ...it,
+            dateStr: d.date,
+            dayLabel: d.day,
+            renderPinOnMap: !isDupCoord
+          });
+        }
+      });
+    });
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    function createStarIcon(R) {
+      const r = R * 0.45, pts = [];
+      for (let i = 0; i < 10; i++) {
+        const rad = (i % 2 === 0 ? R : r);
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        pts.push(`${(rad * Math.cos(a)).toFixed(2)},${(rad * Math.sin(a) + R * 0.07).toFixed(2)}`);
+      }
+      const g = createSvgEl("g", { class: "pin-star", "pointer-events": "none" });
+      g.appendChild(createSvgEl("polygon", {
+        points: pts.join(" "),
+        fill: "#FFD66B",
+        stroke: "#FFFCF6",
+        "stroke-width": "0.9",
+        "stroke-linejoin": "round"
+      }));
+      g.appendChild(createSvgEl("polygon", {
+        points: pts.map((pt) => {
+          const [x, y] = pt.split(",").map(Number);
+          return `${(x * 0.5).toFixed(2)},${(y * 0.5 + R * 0.03).toFixed(2)}`;
+        }).join(" "),
+        fill: "#FFF1BF",
+        opacity: "0.9"
+      }));
+      return g;
+    }
+
+    function estimateLabelWidth(str) {
+      let w = 0;
+      for (const ch of str) w += ch.charCodeAt(0) > 255 ? 9.4 : 5.2;
+      return Math.max(46, Math.round(w + 14));
+    }
+
+    const LABEL_LAYOUT = {
+      "白金漢宮":         { dx:  16, dy: -28 },
+      "西敏主教座堂":     { dx: -52, dy:  26 },
+      "西敏寺":           { dx: -56, dy:   0 },
+      "維多利亞塔花園":   { dx:   0, dy:  28 },
+      "大笨鐘":           { dx:  30, dy:  30 },
+      "倫敦眼":           { dx:  50, dy:  22 },
+      "國家美術館":       { dx: -52, dy: -10 },
+      "埃及方尖碑":       { dx:  52, dy:  -4 },
+      "自然史博物館":     { dx:  -6, dy:  28 },
+      "V&A 博物館":       { dx:  -6, dy: -30 },
+      "牛津大學":         { dx: -30, dy:  24 },
+      "Radcliffe Camera": { dx:  36, dy: -24 },
+      "約克大教堂":       { dx: -50, dy:   0 }
+    };
+
+    function renderCustomMap() {
+      pinsLayer.innerHTML = "";
+      routesLayer.innerHTML = "";
+      mapSidebar.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted); padding-bottom:2px;">點擊下方卡片或地圖圖釘，自動聚焦並開啟資訊卡：</div>`;
+
+      const activeDayLabel = itineraryDays[selectedDayIdx].day;
+      const filteredSpots = spotPois.filter(p => {
+        if (currentMapFocus === "selected-day") return p.dayLabel === activeDayLabel;
+        if (currentMapFocus === "oxford") return p.region === "oxford";
+        if (currentMapFocus === "york") return p.region === "york";
+        if (currentMapFocus === "london") return p.region === "london";
+        return true;
+      });
+
+      const cardOxford = document.getElementById("card-oxford");
+      const cardYork = document.getElementById("card-york");
+      if (currentMapFocus === "london") {
+        cardOxford.style.opacity = "0.28";
+        cardYork.style.opacity = "0.28";
+      } else {
+        cardOxford.style.opacity = "1";
+        cardYork.style.opacity = "1";
+      }
+
+      if (currentMapFocus === "selected-day" && filteredSpots.length > 0) {
+        const pts = [];
+        if (filteredSpots[0].region === "london") {
+          pts.push(`${HOME_BASE.mx},${HOME_BASE.my}`);
+        }
+        filteredSpots.forEach(s => pts.push(`${s.mx},${s.my}`));
+        if (pts.length > 1) {
+          const poly = createSvgEl("polyline", {
+            points: pts.join(" "),
+            fill: "none",
+            stroke: "#1F3A52",
+            "stroke-width": "3.5",
+            "stroke-dasharray": "7 6",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+            opacity: "0.85"
+          });
+          routesLayer.appendChild(poly);
+        }
+      }
+
+      const homeGroup = createSvgEl("g", {
+        class: "map-pin-node",
+        transform: `translate(${HOME_BASE.mx}, ${HOME_BASE.my})`
+      });
+      homeGroup.appendChild(createSvgEl("circle", {
+        r: "15",
+        fill: "#9E3333",
+        stroke: "#3E3A39",
+        "stroke-width": "2.8",
+        class: "pin-circle"
+      }));
+      homeGroup.appendChild(createSvgEl("path", {
+        d: "M-6 1 L0 -5 L6 1 V6 H2 V2 H-2 V6 H-6 Z",
+        fill: "#FFFCF6"
+      }));
+      const homeLabelBg = createSvgEl("rect", {
+        x: "-54", y: "-32", width: "108", height: "18", rx: "9",
+        fill: "#9E3333", stroke: "#3E3A39", "stroke-width": "1.8"
+      });
+      const homeLabelTxt = createSvgEl("text", {
+        x: "0", y: "-20", "font-size": "9.5", fill: "#FFFCF6", "text-anchor": "middle"
+      });
+      homeLabelTxt.textContent = "Royal House 住宿";
+      homeGroup.appendChild(homeLabelBg);
+      homeGroup.appendChild(homeLabelTxt);
+
+      homeGroup.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openInfoModal({
+          category: "交通", subType: "住宿基地", mode: "walk", modeLabel: "住宿圓心",
+          title: HOME_BASE.name,
+          time: "2027/02/02 – 02/12（連住 10 晚）",
+          transit: "Green Park 站步行 6 分鐘（有電梯）｜Hyde Park Corner 站步行 7 分鐘",
+          notes: "地址：44 Hertford St, London W1J 7DP｜門鎖密碼 mcr54321｜步行 2 分鐘即達 Little Waitrose 超市。",
+          gmap: HOME_BASE.gmap,
+          web: "https://www.trip.com/w/oOL3bJAJJX2"
+        }, "住宿大本營");
+      });
+      pinsLayer.appendChild(homeGroup);
+
+      const homeCard = document.createElement("div");
+      homeCard.className = "poi-card";
+      homeCard.style.borderColor = "var(--crimson-home)";
+      homeCard.innerHTML = `
+        <div style="font-size:0.76rem; color:var(--crimson-home);">住宿基地（出發圓心）</div>
+        <div style="font-size:0.9rem; font-weight:700;">Royal House 皇家梅菲爾公寓</div>
+      `;
+      homeCard.addEventListener("click", () => {
+        setCameraView(-HOME_BASE.mx * 1.45 + 400, -HOME_BASE.my * 1.45 + 270, 1.45);
+      });
+      mapSidebar.appendChild(homeCard);
+
+      filteredSpots.forEach((spot, idx) => {
+        const cleanMode = stripBrackets(spot.modeLabel);
+        const pCard = document.createElement("div");
+        pCard.className = "poi-card" + (highlightedPinId === spot.id ? " selected" : "");
+        pCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.76rem; margin-bottom:2px;">
+            <span style="color:var(--navy-spot);">景點（必去）｜ ${spot.dayLabel}</span>
+            <span>${cleanMode}</span>
+          </div>
+          <div style="font-size:0.9rem;">${spot.title}</div>
+        `;
+        pCard.addEventListener("click", () => focusOnCustomMap(spot, spot.dateStr));
+        mapSidebar.appendChild(pCard);
+
+        if (!spot.renderPinOnMap && currentMapFocus !== "selected-day") return;
+
+        const isHighlighted = highlightedPinId === spot.id;
+        const pinGroup = createSvgEl("g", {
+          class: "map-pin-node",
+          transform: `translate(${spot.mx}, ${spot.my})`
+        });
+
+        const labelStr = spot.shortName || spot.title.split(" ")[0];
+        const lay = LABEL_LAYOUT[labelStr] || { dx: 0, dy: 24 };
+        const pillW = estimateLabelWidth(labelStr);
+        const hasLeader = lay.dx !== 0 || Math.abs(lay.dy) > 26;
+
+        if (hasLeader) {
+          pinGroup.appendChild(createSvgEl("line", {
+            x1: "0", y1: "0", x2: String(lay.dx), y2: String(lay.dy),
+            stroke: "#3E3A39", "stroke-width": "1.3",
+            "stroke-dasharray": "2.6 2.6", "stroke-linecap": "round",
+            opacity: "0.85"
+          }));
+        }
+
+        const body = createSvgEl("g", {
+          class: isHighlighted && !reducedMotion ? "pin-highlight" : "",
+          style: "transform-box: fill-box; transform-origin: center;"
+        });
+        body.appendChild(createSvgEl("circle", {
+          r: isHighlighted ? "14" : "11",
+          fill: isHighlighted ? "#D94E4E" : "#1F3A52",
+          stroke: "#3E3A39",
+          "stroke-width": "2.5",
+          class: "pin-circle"
+        }));
+
+        if (currentMapFocus === "selected-day") {
+          const numTxt = createSvgEl("text", {
+            x: "0", y: "3.8", "font-size": "10", fill: "#FFFCF6", "text-anchor": "middle"
+          });
+          numTxt.textContent = String(idx + 1);
+          body.appendChild(numTxt);
+        } else {
+          body.appendChild(createStarIcon(isHighlighted ? 8.6 : 7));
+        }
+        pinGroup.appendChild(body);
+
+        pinGroup.appendChild(createSvgEl("rect", {
+          x: String(lay.dx - pillW / 2),
+          y: String(lay.dy - 8.5),
+          width: String(pillW),
+          height: "17",
+          rx: "8.5",
+          fill: "#FFFCF6",
+          stroke: "#3E3A39",
+          "stroke-width": "1.6"
+        }));
+        const pillText = createSvgEl("text", {
+          x: String(lay.dx),
+          y: String(lay.dy + 3.5),
+          "font-size": "9",
+          fill: "#3E3A39",
+          "text-anchor": "middle"
+        });
+        pillText.textContent = labelStr;
+        pinGroup.appendChild(pillText);
+
+        pinGroup.addEventListener("click", (e) => {
+          e.stopPropagation();
+          focusOnCustomMap(spot, spot.dateStr);
+        });
+
+        pinsLayer.appendChild(pinGroup);
+      });
+    }
+
+    function applyRegionCamera(focus) {
+      if (focus === "uk") {
+        setCameraView(0, 0, 1);
+      } else if (focus === "oxford") {
+        setCameraView(110, 45, 2.35);
+      } else if (focus === "york") {
+        setCameraView(-1180, 45, 2.35);
+      } else if (focus === "selected-day") {
+        const activeDayLabel = itineraryDays[selectedDayIdx].day;
+        const daySpots = spotPois.filter(p => p.dayLabel === activeDayLabel);
+        if (daySpots.length > 0 && daySpots[0].region === "oxford") {
+          setCameraView(110, 45, 2.35);
+        } else if (daySpots.length > 0 && daySpots[0].region === "york") {
+          setCameraView(-1180, 45, 2.35);
+        } else {
+          setCameraView(-70, -55, 1.22);
+        }
+      } else {
+        setCameraView(-75, -60, 1.24);
+      }
+    }
+
+    function focusOnCustomMap(item, dateStr) {
+      highlightedPinId = item.id;
+      renderCustomMap();
+      if (typeof item.mx === "number" && typeof item.my === "number") {
+        const targetScale = item.region === "london" ? 1.55 : 2.5;
+        setCameraView(-item.mx * targetScale + 400, -item.my * targetScale + 270, targetScale);
+      }
+      openInfoModal(item, dateStr);
+    }
+
+    document.querySelectorAll("#mapRegionBtns .region-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mapRegionBtns .region-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMapFocus = btn.dataset.focus;
+        highlightedPinId = null;
+        renderCustomMap();
+        applyRegionCamera(currentMapFocus);
+      });
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      const nextScale = Math.min(3.2, zoomScale * 1.22);
+      const ratio = nextScale / zoomScale;
+      panX = 400 - (400 - panX) * ratio;
+      panY = 270 - (270 - panY) * ratio;
+      zoomScale = nextScale;
+      applyMapTransform();
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      const nextScale = Math.max(0.85, zoomScale / 1.22);
+      const ratio = nextScale / zoomScale;
+      panX = 400 - (400 - panX) * ratio;
+      panY = 270 - (270 - panY) * ratio;
+      zoomScale = nextScale;
+      applyMapTransform();
+    });
+
+    document.getElementById("zoomResetBtn").addEventListener("click", () => {
+      highlightedPinId = null;
+      renderCustomMap();
+      applyRegionCamera(currentMapFocus);
+    });
+
+    svgEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".map-pin-node")) return;
+      isDragging = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      svgEl.setPointerCapture(e.pointerId);
+    });
+
+    svgEl.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyMapTransform();
+    });
+
+    svgEl.addEventListener("pointerup", (e) => {
+      isDragging = false;
+      try { svgEl.releasePointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    const defaultTodos = [
+      { id: "t1", text: "預約 大英博物館 2/5 入場時段", done: true },
+      { id: "t2", text: "2027/01/06 自然史博物館（預約 2/6 場次）", done: false },
+      { id: "t3", text: "預訂 約克大教堂 2/9 10:15 門票", done: false },
+      { id: "t4", text: "預訂 布倫海姆宮 2/4 門票", done: false },
+      { id: "t5", text: "預訂 聖保羅大教堂 2/5 09:30 團體票", done: false },
+      { id: "t6", text: "預約 2/3 午餐 ma Eum 韓式料理", done: false },
+      { id: "t7", text: "申辦英國電子旅行憑證 UK ETA", done: false },
+      { id: "t8", text: "2027/01/31 06:55 起飛前 48 小時選位", done: false },
+      { id: "t9", text: "英規三孔轉接頭 (UK Type G)", done: false },
+      { id: "t10", text: "準備 保險、網卡、藥品、疫苗", done: false }
+    ];
+
+    const STORAGE_KEY = "uk_2027_trip_todos_v2";
+    let todos = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      todos = saved ? JSON.parse(saved) : defaultTodos;
+    } catch (e) {
+      todos = defaultTodos;
+    }
+
+    function saveTodos() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); } catch (e) {}
+    }
+
+    function renderTodos() {
+      const listEl = document.getElementById("todoList");
+      const progEl = document.getElementById("todoProgress");
+      listEl.innerHTML = "";
+      let doneCount = 0;
+
+      todos.forEach(td => {
+        if (td.done) doneCount++;
+        const label = document.createElement("label");
+        label.className = "todo-item" + (td.done ? " done" : "");
+        label.innerHTML = `
+          <input type="checkbox" ${td.done ? "checked" : ""} />
+          <span style="flex:1;">${td.text}</span>
+        `;
+        label.querySelector("input").addEventListener("change", (e) => {
+          td.done = e.target.checked;
+          saveTodos();
+          renderTodos();
+        });
+        listEl.appendChild(label);
+      });
+
+      progEl.textContent = `${doneCount} / ${todos.length} 完成`;
+    }
+
+    document.getElementById("addTodoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("newTodoInput");
+      const val = input.value.trim();
+      if (!val) return;
+      todos.unshift({ id: "t-" + Date.now(), text: val, done: false });
+      input.value = "";
+      saveTodos();
+      renderTodos();
+    });
+
+    const navAnchors = document.querySelectorAll(".nav-btn");
+    const sectionIds = ["home", "itinerary", "map-section", "checklist"];
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 120;
+      sectionIds.forEach((secId, idx) => {
+        const sec = document.getElementById(secId);
+        if (sec && scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          navAnchors.forEach(a => a.classList.remove("active"));
+          if (navAnchors[idx]) navAnchors[idx].classList.add("active");
+        }
+      });
+    }, { passive: true });
+
+    renderDayTabs();
+    renderTimeline(false);
+    renderCustomMap();
+    applyRegionCamera("london");
+    renderTodos();
+  </script>
+</body>
+</html>
