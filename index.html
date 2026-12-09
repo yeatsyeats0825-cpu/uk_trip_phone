@@ -1340,7 +1340,7 @@
               </div>
             </div>
 
-            <div class="layover-pill">香港機場轉機時間：2 小時 05 分（去程選位：1/31 06:55 開放）</div>
+            <div class="layover-pill">香港機場轉機時間：2 小時 05 分 <br>（去程選位：1/31 06:55 開放）</div>
 
             <div class="leg-row">
               <div>
@@ -1388,7 +1388,7 @@
               </div>
             </div>
 
-            <div class="layover-pill">香港機場轉機時間：3 小時 00 分（回程選位：2/10 22:05 開放）</div>
+            <div class="layover-pill">香港機場轉機時間：3 小時 00 分 <br>（回程選位：2/10 22:05 開放）</div>
 
             <div class="leg-row">
               <div>
@@ -1584,11 +1584,6 @@
           <span id="todoProgress" class="title-pill">0 / 0 完成</span>
         </div>
 
-        <form class="add-todo-form" id="addTodoForm">
-          <input type="text" id="newTodoInput" class="todo-input" placeholder="新增待辦項目（例如：換英鎊現鈔、買轉接頭）" required />
-          <button type="submit" class="add-btn">＋ 新增</button>
-        </form>
-
         <div class="todo-items" id="todoList"></div>
       </div>
 
@@ -1608,7 +1603,8 @@
             <strong>皇家梅菲爾公寓 Royal House</strong>
             <div style="color:var(--text-muted); margin-top:4px;">
               地址：44 Hertford St, London W1J 7DP, UK<br>
-              入住：2027/02/02 (二) 16:00 起 ｜ 退房：2027/02/12 (五)
+              入住：2027/02/02 (二) 15:00 後<br>退房：2027/02/12 (五) 11:00 前<br>
+              方式：使用大門密碼進出
             </div>
             <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <a href="https://www.google.com/maps/search/?api=1&query=44+Hertford+St,+London+W1J+7DP,+UK" target="_blank" rel="noopener" class="mini-btn">Google Maps 導航 ↗</a>
@@ -1625,11 +1621,11 @@
           </div>
 
           <div class="stay-box warn">
-            <strong>房東重要規範提醒</strong>
+            <strong>重要規範提醒</strong>
             <div style="margin-top:4px;">
-              1. <strong>嚴禁網購寄包裹/信件</strong>至公寓（Uber Eats / Deliveroo 外送餐點可以）。<br>
-              2. <strong>不提供英規轉接頭</strong>，全團務必自備 UK Type G 三孔轉接頭。<br>
-              3. 入住 15 人床位（另 5 人自理住宿）；退房垃圾打包放至樓梯頂端逃生出口門外。
+              1. <strong>不提供免費的行李寄放服務。<br>
+              2. <strong>不提供英規轉接頭</strong>，務必自備 UK Type G 三孔轉接頭 (220V 電壓）。<br>
+              3. 禁止網購寄包裹/信件至公寓（Uber Eats / Deliveroo 外送餐點可以）。<br>    
             </div>
           </div>
         </div>
@@ -1929,7 +1925,7 @@
             title: "聖保羅大教堂 (St Paul's Cathedral)",
             shortName: "聖保羅大教堂",
             transit: "Green Park 搭 Piccadilly Line 至 Holborn 轉 Central Line 至 St Paul's 站（£3.10，約 22 分）。",
-            ticket: "已預約 09:30 團體票（16 大＋4 小，均攤約 £21/人，由窗口統一預訂）。※雖適用 National Rail 2FOR1，但團體票直接入場更省事且不需額外購買紙本國鐵票。",
+            ticket: "已預約 09:30 團體票（約 £24-27/人，由窗口統一預訂）。※適用 National Rail 2FOR1。",
             notes: "請於 09:15 前在團體入口集合，全團 20 人需到齊一同檢票入場；登耳語廊與金廊階梯較陡請量力而為。",
             mx: 505, my: 222, region: "london",
             gmap: "https://www.google.com/maps/search/?api=1&query=St+Paul's+Cathedral,+London",
@@ -2168,8 +2164,8 @@
             title: "約克大教堂 (York Minster) ＋ 中央塔樓登塔",
             shortName: "約克大教堂",
             transit: "出約克車站跨過烏茲河步行 15–20 分鐘至大教堂｜車資 £0.00。",
-            ticket: "一般門票 £20（團體自主參觀已洽詢可現場付費）＋ 中央塔樓登塔 £6（預計 2027 年 1 月開放預購 10:15 場次）。",
-            notes: "中央塔樓限 8 歲以上方可參加（需攀爬 275 階螺旋梯且無電梯），4 位小朋友年齡皆符合。",
+            ticket: "一般門票 £20 ＋ 中央塔樓登塔 £6（預約 10:15 場次）。",
+            notes: "中央塔樓限 8 歲以上方可參加（需攀爬陡峭的 275 階螺旋梯），請自行考量年紀和身體狀況。",
             mx: 696, my: 72, region: "york",
             gmap: "https://www.google.com/maps/dir/?api=1&origin=York+Railway+Station&destination=York+Minster&travelmode=walking",
             web: "https://yorkminster.org/visit/"
@@ -2231,7 +2227,7 @@
           {
             id: "d9-1", time: "09:30–21:00", category: "自由行", subType: "自由行", mode: "tube",
             shortTransit: "地鐵每日上限 £8.90",
-            twoForOne: "備選景點適用 2FOR1（格林威治遊船／漢普頓宮／倫敦塔）",
+            twoForOne: "適用 2FOR1（格林威治遊船／漢普頓宮／倫敦塔）",
             summary: "分組彈性探索倫敦近郊或市區購物，晚間 22:05 記得辦理回程班機選位。",
             title: "倫敦全日自由行（分組彈性探索）",
             transit: "Green Park 站出發（倫敦 Zone 1–2 地鐵與巴士感應刷卡每日上限 £8.90 封頂；若去溫莎城堡需另購火車票）。",
@@ -2939,15 +2935,15 @@
     });
 
     const defaultTodos = [
-      { id: "t1", text: "預約 大英博物館 2/5 入場時段", done: true },
-      { id: "t2", text: "2027/01/06 自然史博物館（預約 2/6 場次）", done: false },
+      { id: "t1", text: "預訂 大英博物館 2/5 門票", done: true },
+      { id: "t2", text: "2027/01/06 預訂 自然史博物館 2/6 場次", done: false },
       { id: "t3", text: "預訂 約克大教堂 2/9 10:15 門票", done: false },
       { id: "t4", text: "預訂 布倫海姆宮 2/4 門票", done: false },
       { id: "t5", text: "預訂 聖保羅大教堂 2/5 09:30 團體票", done: false },
       { id: "t6", text: "預約 2/3 午餐 ma Eum 韓式料理", done: false },
       { id: "t7", text: "申辦英國電子旅行憑證 UK ETA", done: false },
       { id: "t8", text: "2027/01/31 06:55 起飛前 48 小時選位", done: false },
-      { id: "t9", text: "英規三孔轉接頭 (UK Type G)", done: false },
+      { id: "t9", text: "購買 英規三孔轉接頭 (UK Type G)", done: false },
       { id: "t10", text: "準備 保險、網卡、藥品、疫苗", done: false }
     ];
 
@@ -2988,17 +2984,6 @@
 
       progEl.textContent = `${doneCount} / ${todos.length} 完成`;
     }
-
-    document.getElementById("addTodoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("newTodoInput");
-      const val = input.value.trim();
-      if (!val) return;
-      todos.unshift({ id: "t-" + Date.now(), text: val, done: false });
-      input.value = "";
-      saveTodos();
-      renderTodos();
-    });
 
     const navAnchors = document.querySelectorAll(".nav-btn");
     const sectionIds = ["home", "itinerary", "map-section", "checklist"];
